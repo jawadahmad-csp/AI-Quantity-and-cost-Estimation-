@@ -1,0 +1,18 @@
+# Third-party packages the pipeline imports.
+# Verified against the code: no opencv-python is used anywhere in this
+# repository (detection, OCR and BOQ use torch, ultralytics, EasyOCR and
+# openpyxl only).
+#
+# Versions: the runs reported in results/ used ultralytics 8.3.203 with
+# torch on CUDA (see code/redo_train.py and the run comparison configs).
+# The other packages are listed without a strict pin because the original
+# runs used vendored wheels on the research laptop; install the current
+# compatible release for your platform.
+torch
+torchvision
+ultralytics==8.3.203
+easyocr
+pycocotools
+openpyxl
+numpy
+Pillow

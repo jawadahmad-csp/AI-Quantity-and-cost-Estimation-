@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Data and run outputs (large, generated, or not shared)
+data/
+runs/
+eval/
+*.pt
+*.pth
+*.onnx
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment and secrets
+.env
+.env.*
+
+# Local caches created by code/yolo_runtime.py
+.ultralytics/
+.mpl_cache/
+
+# Operating system
+.DS_Store
+Thumbs.db

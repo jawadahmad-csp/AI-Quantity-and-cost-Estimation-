@@ -1,0 +1,7 @@
+model,training_data,map50,map50_95,precision,recall,f1,tp,fp,fn,mape_pct,rmse_rs,cost_accuracy_pct
+YOLOv8s Run 1 (white),100 gen + 30 real,0.870,0.652,0.872,0.775,0.810,64,5,25,,,
+YOLOv8s Run 1b (dark),200 gen + 30 real,0.873,0.651,0.913,0.811,0.859,70,4,19,2.74,21021.84,97.26
+YOLOv8s Run 2 (1000),1000 gen + 30 real,0.847,0.632,0.952,0.751,0.862,72,6,17,9.99,87240.24,90.01
+YOLOv8n (1000),1000 gen + 30 real,0.813,0.546,0.912,0.697,0.790,62,6,27,8.37,74808.88,91.63
+YOLO11s (1000),1000 gen + 30 real,0.801,0.586,0.956,0.730,0.828,65,3,24,3.28,29768.72,96.72
+Faster R-CNN (Kaggle COCOeval),1000 gen + 30 real,0.917,0.675,,,,,,,,,
