@@ -116,19 +116,24 @@ The corrected grand totals for the test rooms are:
 
 ## What is not in this repository
 
-- **The 44 real drawings and the 1,000 generated images.** They are too
-  large for a code repository. The real drawings are the project's own
-  data; the generated drawings are reproducible from `code/synth_gen.py`
-  (`python code/synth_gen.py --n 1000 --seed 42 --out <dir>`).
-- **The trained weights** (`.pt` files, 6–22 MB each). Download the
-  pretrained weights from the official sources (see README.md) and train
-  with `code/redo_train.py` / `code/redo_train_rcnn.py`.
-- **The corrected workbooks** (205 files). They contain project data and
-  are kept with the research records. The test-room grand totals above
-  are the values the BOQ evaluation compares against.
+- **The 44 real drawings and the 1,000 generated images.** They are
+  supplied as files in the dataset deposit (see Availability below), not
+  in this code repository. The generator code (`code/synth_gen.py`) is in
+  this repository so anyone can see exactly how the computer-generated
+  drawings were made — it documents the method, it is not the way to
+  obtain the data.
+- **The trained weights** (`.pt` files, 6–22 MB each). They are supplied
+  in the dataset deposit (see Availability below). The pretrained base
+  weights are also listed in the README for anyone who wants to train
+  from scratch.
+- **The corrected workbooks** (205 files). They are supplied in the
+  dataset deposit. The test-room grand totals above are the values the
+  BOQ evaluation compares against.
 
 ## Availability
 
-The dataset and the trained weights are available from the authors on
-request, for research use. A public deposit (dataset + code package) is
-planned with the paper.
+The dataset (44 real drawings, 1,000 computer-generated drawings,
+corrected workbooks) and the trained weights are provided as files in a
+public deposit on Zenodo, with a DOI and download link to be added here
+when the deposit is published with the paper. Until then, they are
+available from the authors on request, for research use.

@@ -148,19 +148,13 @@ Download the pretrained weights and place them under
 
 ### Data
 
-The training data is not in this repository. Build it with the code in
-`code/` (see [`docs/dataset.md`](docs/dataset.md) for the composition):
-
-```bash
-# 1. Generate the 1,000 computer-generated drawings (white + dark styles).
-python code/synth_gen.py --n 1000 --seed 42 --out <synth_1000_dir>
-
-# 2. Convert the 44 real drawings (QTO COCO export) to YOLO format.
-python code/coco_to_yolo.py <coco_unzip_dir> <qto_yolo_dir>
-
-# 3. Assemble the training set: 1,000 white + 1,000 dark + 30 real-train.
-python code/redo_build_data_1000.py
-```
+The dataset is provided as files in a downloadable deposit (see
+[`docs/dataset.md`](docs/dataset.md) for the composition and the download
+link). The 44 real drawings and the 1,000 computer-generated drawings are
+supplied as data — you do not need to generate them. The generator code is
+in `code/` so anyone can see exactly how the computer-generated drawings
+were made, but it is documentation of the method, not the way to obtain
+the data.
 
 The locked test set is Rooms 2, 9, 10, 16, 25, 26 (6 original images,
 89 labels). It is present in the assembled dataset only so the evaluation
