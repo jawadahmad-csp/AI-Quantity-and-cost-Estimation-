@@ -95,7 +95,6 @@ code — and are not presented as baselines here.
 │   ├── redo_train_rcnn.py    Faster / Mask R-CNN training
 │   ├── redo_eval_rcnn.py     R-CNN evaluation, once, on the locked test-6
 │   ├── redo_boq_rcnn.py      BOQ / cost evaluation (R-CNN counts + OCR sizes)
-│   ├── synth_gen.py          computer-generated floor-plan generator
 │   ├── redo_build_data_1000.py   builds the 1,000 + 30 training set
 │   ├── coco_to_yolo.py       converts the QTO COCO export to YOLO format
 │   ├── crosscheck_100.py     style cross-check (generated vs real drawings)
