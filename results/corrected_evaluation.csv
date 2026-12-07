@@ -1,0 +1,26 @@
+# Corrected primary evaluation — Faster R-CNN, white QTO drawings, fixed quantity logic (F1-F7)
+# Scored against Jawad's independently verified drawing-based quantities for the same drawings
+# (code/pipeline/reference/verified_reference.json), MRS 2024 basis. 7 December 2026.
+# The earlier 52.10% mean absolute error / 47.90% accuracy is WITHDRAWN: it compared
+# dark-thesis-drawing BOQs against white-QTO-drawing quantities (different drawings,
+# same Room numbers) and measured the drawing-set difference, not system accuracy.
+#
+# Summary (total cost): mean absolute error 2.97% (all 6) / 2.80% (excl. Room 26);
+# cost accuracy 97.03% (all 6) / 97.20% (excl. Room 26); aggregate total error -2.76%.
+#
+# Per-item MAPE (quantity), %:
+item,mape_all6_pct,mape_excl_room26_pct
+brickwork,4.32,4.18
+chowkat,0.02,0.02
+joinery,0.05,0.05
+pcc,3.05,2.12
+plaster,1.29,0.85
+#
+# Per-room total error (system total vs verified total, MRS 2024), %:
+room,total_error_pct
+2,-5.54
+9,-2.95
+10,-0.70
+16,-0.99
+25,-3.81
+26,-3.84
