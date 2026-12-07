@@ -1,5 +1,12 @@
 """Fresh BOQ / cost evaluation for the research redo (own code).
 
+NOTE: This is the ORIGINAL BOQ generator. It is SUPERSEDED by
+`redo_boq_fixed.py` (the F1–F7 fixed logic, which produces the corrected
+97.03% primary evaluation). This file is KEPT as the audit trail for the
+withdrawn comparison — it is the code that produced the original BOQs
+whose 52.10% mean absolute error was withdrawn when the dark/white
+drawing mismatch was found. Do not use it for new evaluations.
+
 Usage: python redo_boq.py <model_checkpoint> [room ...]
   model_checkpoint: path to a trained YOLO .pt (use the dark-inclusive run
     for the Rooms drawings, which are dark AutoCAD style).

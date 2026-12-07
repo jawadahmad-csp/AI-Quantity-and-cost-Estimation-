@@ -162,10 +162,10 @@ The dataset (44 real drawings, 1,000 computer-generated drawings,
 corrected workbooks) and the trained weights are provided as files in a
 public deposit on Zenodo:
 
-- **DOI: 10.5281/zenodo.24905285**
-- **https://zenodo.org/records/24905285**
+- **DOI: 10.5281/zenodo.24905284** (concept DOI, always the latest version)
+- **https://doi.org/10.5281/zenodo.24905284**
 
-The deposit (v1.0, published 7 December 2026, CC-BY-4.0) holds 8 files
+The deposit (Version 2.0, DOI: 10.5281/zenodo.24916857, published 7 December 2026, CC-BY-4.0) holds 8 files
 (~246 MB): the real drawings, the generated drawings, the corrected
 workbooks, deposit documents, and the trained weights for YOLOv8s
 (Run 2), YOLOv8n, YOLO11s and Faster R-CNN. The Mask R-CNN weights are

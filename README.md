@@ -220,8 +220,10 @@ workbooks are **not** in this repository — they are too large for a code
 repository and the workbooks contain project data. See
 [`docs/dataset.md`](docs/dataset.md) for how the data is composed and how
 to obtain it. The dataset and weights are published on Zenodo:
-**DOI 10.5281/zenodo.24905285** —
-https://zenodo.org/records/24905285
+**DOI 10.5281/zenodo.24905284** (concept DOI, always the latest version) —
+https://doi.org/10.5281/zenodo.24905284
+
+Version 2.0 (DOI: 10.5281/zenodo.24916857) is the latest version.
 
 ## Reproducing the results
 
@@ -250,7 +252,7 @@ Download the pretrained weights and place them under
 ### Data
 
 The dataset is provided as files in the Zenodo deposit (DOI
-10.5281/zenodo.24905285 — see [`docs/dataset.md`](docs/dataset.md)
+10.5281/zenodo.24905284 — see [`docs/dataset.md`](docs/dataset.md)
 for the composition and the download link). The 44 real drawings and
 the 1,000 computer-generated drawings are supplied as data — you do
 not need to generate them. The generation method is described in
@@ -347,9 +349,9 @@ drawing-based quantities for the white QTO drawings. Full detail:
 ## Authors
 
 - **Jawad Ahmad** (first author and corresponding author) — Brains
-  Institute, Peshawar, Pakistan.
-- Azal Khan
-- Arshad Hassan
+  Institute, Peshawar, Pakistan. jawad.ahmad.47752@gmail.com
+- Azal Khan — azalkhan098@gmail.com
+- Arshad Hassan — arshadhassan1483@gmail.com
 - Shumaila Feroz (supervisor)
 
 Final-year project, session 2021–2025, Brains Institute Peshawar. This
@@ -363,8 +365,10 @@ this study, after the final-year project — they are not thesis data.
 If you use this code or data, please cite the paper (citation to be added
 when the paper is published — the title is still to be decided). The
 dataset and trained weights are published at
-**DOI 10.5281/zenodo.24905285** —
-https://zenodo.org/records/24905285
+**DOI 10.5281/zenodo.24905284** (concept DOI, always the latest version) —
+https://doi.org/10.5281/zenodo.24905284
+
+Version 2.0 (DOI: 10.5281/zenodo.24916857) is the latest version.
 
 ## Licence
 
