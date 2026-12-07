@@ -1,0 +1,437 @@
+{
+  "source": "Corrected BOQs (Jawad verified quantities, MRS 2025 main basis; MRS 2024 for comparison). Thesis workbooks are NOT the reference.",
+  "rooms": {
+    "2": {
+      "items": [
+        {
+          "sno": 1,
+          "code": "07-05-a-03",
+          "description": "1st class brickwork, GF, cement sand mortar 1:4",
+          "unit": "CUM",
+          "quantity": 7.84,
+          "rate2025": 18128.7,
+          "amount2025": 142129.01,
+          "rate2024": 16680.13,
+          "amount2024": 130772.22
+        },
+        {
+          "sno": 2,
+          "code": "12-70-a",
+          "description": "MS sheet 16-gauge box-type chowkats",
+          "unit": "m",
+          "quantity": 5.18,
+          "rate2025": 2139.62,
+          "amount2025": 11083.23,
+          "rate2024": 1442.69,
+          "amount2024": 7473.13
+        },
+        {
+          "sno": 3,
+          "code": "12-08-c",
+          "description": "First class deodar wood joinery, 1.5 in thick",
+          "unit": "m2",
+          "quantity": 1.95,
+          "rate2025": 30903.75,
+          "amount2025": 60262.31,
+          "rate2024": 28002.66,
+          "amount2024": 54605.19
+        },
+        {
+          "sno": 4,
+          "code": "12-65-a-06",
+          "description": "Aluminium sliding window, premium, 2 mm, 4 in",
+          "unit": "m2",
+          "quantity": 0,
+          "rate2025": 16369.48,
+          "amount2025": 0,
+          "rate2024": 15817.18,
+          "amount2024": 0
+        },
+        {
+          "sno": 5,
+          "code": "06-05-f",
+          "description": "Plain cement concrete 1:2:4",
+          "unit": "CUM",
+          "quantity": 0.94,
+          "rate2025": 17035.28,
+          "amount2025": 16013.16,
+          "rate2024": 15436.87,
+          "amount2024": 14510.66
+        },
+        {
+          "sno": 6,
+          "code": "11-09-b",
+          "description": "Cement plaster 1:4, up to 20 ft, 1/2 in thick",
+          "unit": "m2",
+          "quantity": 75.99,
+          "rate2025": 519.49,
+          "amount2025": 39476.05,
+          "rate2024": 483.05,
+          "amount2024": 36706.97
+        }
+      ],
+      "grand_total_2025": 268963.76,
+      "grand_total_2024": 244068.17
+    },
+    "9": {
+      "items": [
+        {
+          "sno": 1,
+          "code": "07-05-a-03",
+          "description": "1st class brickwork, GF, cement sand mortar 1:4",
+          "unit": "CUM",
+          "quantity": 15.48,
+          "rate2025": 18128.7,
+          "amount2025": 280632.28,
+          "rate2024": 16680.13,
+          "amount2024": 258208.41
+        },
+        {
+          "sno": 2,
+          "code": "12-70-a",
+          "description": "MS sheet 16-gauge box-type chowkats",
+          "unit": "m",
+          "quantity": 5.18,
+          "rate2025": 2139.62,
+          "amount2025": 11083.23,
+          "rate2024": 1442.69,
+          "amount2024": 7473.13
+        },
+        {
+          "sno": 3,
+          "code": "12-08-c",
+          "description": "First class deodar wood joinery, 1.5 in thick",
+          "unit": "m2",
+          "quantity": 1.95,
+          "rate2025": 30903.75,
+          "amount2025": 60262.31,
+          "rate2024": 28002.66,
+          "amount2024": 54605.19
+        },
+        {
+          "sno": 4,
+          "code": "12-65-a-06",
+          "description": "Aluminium sliding window, premium, 2 mm, 4 in",
+          "unit": "m2",
+          "quantity": 0,
+          "rate2025": 16369.48,
+          "amount2025": 0,
+          "rate2024": 15817.18,
+          "amount2024": 0
+        },
+        {
+          "sno": 5,
+          "code": "06-05-i",
+          "description": "Plain cement concrete 1:4:8",
+          "unit": "CUM",
+          "quantity": 3.54,
+          "rate2025": 12340.56,
+          "amount2025": 43685.58,
+          "rate2024": 11471.96,
+          "amount2024": 40610.74
+        },
+        {
+          "sno": 6,
+          "code": "11-09-b",
+          "description": "Cement plaster 1:4, up to 20 ft, 1/2 in thick",
+          "unit": "m2",
+          "quantity": 150.32,
+          "rate2025": 519.49,
+          "amount2025": 78089.74,
+          "rate2024": 483.05,
+          "amount2024": 72612.08
+        }
+      ],
+      "grand_total_2025": 473753.14,
+      "grand_total_2024": 433509.55
+    },
+    "10": {
+      "items": [
+        {
+          "sno": 1,
+          "code": "07-05-a-03",
+          "description": "1st class brickwork, GF, cement sand mortar 1:4",
+          "unit": "CUM",
+          "quantity": 16.84,
+          "rate2025": 18128.7,
+          "amount2025": 305287.31,
+          "rate2024": 16680.13,
+          "amount2024": 280893.39
+        },
+        {
+          "sno": 2,
+          "code": "12-70-a",
+          "description": "MS sheet 16-gauge box-type chowkats",
+          "unit": "m",
+          "quantity": 10.06,
+          "rate2025": 2139.62,
+          "amount2025": 21524.58,
+          "rate2024": 1442.69,
+          "amount2024": 14513.46
+        },
+        {
+          "sno": 3,
+          "code": "12-08-c",
+          "description": "First class deodar wood joinery, 1.5 in thick",
+          "unit": "m2",
+          "quantity": 3.44,
+          "rate2025": 30903.75,
+          "amount2025": 106308.9,
+          "rate2024": 28002.66,
+          "amount2024": 96329.15
+        },
+        {
+          "sno": 4,
+          "code": "12-65-a-06",
+          "description": "Aluminium sliding window, premium, 2 mm, 4 in",
+          "unit": "m2",
+          "quantity": 0,
+          "rate2025": 16369.48,
+          "amount2025": 0,
+          "rate2024": 15817.18,
+          "amount2024": 0
+        },
+        {
+          "sno": 5,
+          "code": "06-05-i",
+          "description": "Plain cement concrete 1:4:8",
+          "unit": "CUM",
+          "quantity": 3.78,
+          "rate2025": 12340.56,
+          "amount2025": 46647.32,
+          "rate2024": 11471.96,
+          "amount2024": 43364.01
+        },
+        {
+          "sno": 6,
+          "code": "11-09-b",
+          "description": "Cement plaster 1:4, up to 20 ft, 1/2 in thick",
+          "unit": "m2",
+          "quantity": 147.34,
+          "rate2025": 519.49,
+          "amount2025": 76541.66,
+          "rate2024": 483.05,
+          "amount2024": 71172.59
+        }
+      ],
+      "grand_total_2025": 556309.77,
+      "grand_total_2024": 506272.6
+    },
+    "16": {
+      "items": [
+        {
+          "sno": 1,
+          "code": "07-05-a-03",
+          "description": "1st class brickwork, GF, cement sand mortar 1:4",
+          "unit": "CUM",
+          "quantity": 29.69,
+          "rate2025": 18128.7,
+          "amount2025": 538241.1,
+          "rate2024": 16680.13,
+          "amount2024": 495233.06
+        },
+        {
+          "sno": 2,
+          "code": "12-70-a",
+          "description": "MS sheet 16-gauge box-type chowkats",
+          "unit": "m",
+          "quantity": 34.75,
+          "rate2025": 2139.62,
+          "amount2025": 74351.79,
+          "rate2024": 1442.69,
+          "amount2024": 50133.48
+        },
+        {
+          "sno": 3,
+          "code": "12-08-c",
+          "description": "First class deodar wood joinery, 1.5 in thick",
+          "unit": "m2",
+          "quantity": 11.33,
+          "rate2025": 30903.75,
+          "amount2025": 350139.49,
+          "rate2024": 28002.66,
+          "amount2024": 317270.14
+        },
+        {
+          "sno": 4,
+          "code": "12-65-a-06",
+          "description": "Aluminium sliding window, premium, 2 mm, 4 in",
+          "unit": "m2",
+          "quantity": 0,
+          "rate2025": 16369.48,
+          "amount2025": 0,
+          "rate2024": 15817.18,
+          "amount2024": 0
+        },
+        {
+          "sno": 5,
+          "code": "06-05-i",
+          "description": "Plain cement concrete 1:4:8",
+          "unit": "CUM",
+          "quantity": 8.64,
+          "rate2025": 12340.56,
+          "amount2025": 106622.44,
+          "rate2024": 11471.96,
+          "amount2024": 99117.73
+        },
+        {
+          "sno": 6,
+          "code": "11-09-b",
+          "description": "Cement plaster 1:4, up to 20 ft, 1/2 in thick",
+          "unit": "m2",
+          "quantity": 274.62,
+          "rate2025": 519.49,
+          "amount2025": 142662.34,
+          "rate2024": 483.05,
+          "amount2024": 132655.19
+        }
+      ],
+      "grand_total_2025": 1212017.16,
+      "grand_total_2024": 1094409.6
+    },
+    "25": {
+      "items": [
+        {
+          "sno": 1,
+          "code": "07-05-a-03",
+          "description": "1st class brickwork, GF, cement sand mortar 1:4",
+          "unit": "CUM",
+          "quantity": 30.69,
+          "rate2025": 18128.7,
+          "amount2025": 556369.8,
+          "rate2024": 16680.13,
+          "amount2024": 511913.19
+        },
+        {
+          "sno": 2,
+          "code": "12-70-a",
+          "description": "MS sheet 16-gauge box-type chowkats",
+          "unit": "m",
+          "quantity": 25.3,
+          "rate2025": 2139.62,
+          "amount2025": 54132.39,
+          "rate2024": 1442.69,
+          "amount2024": 36500.06
+        },
+        {
+          "sno": 3,
+          "code": "12-08-c",
+          "description": "First class deodar wood joinery, 1.5 in thick",
+          "unit": "m2",
+          "quantity": 8.83,
+          "rate2025": 30903.75,
+          "amount2025": 272880.11,
+          "rate2024": 28002.66,
+          "amount2024": 247263.49
+        },
+        {
+          "sno": 4,
+          "code": "12-65-a-06",
+          "description": "Aluminium sliding window, premium, 2 mm, 4 in",
+          "unit": "m2",
+          "quantity": 0,
+          "rate2025": 16369.48,
+          "amount2025": 0,
+          "rate2024": 15817.18,
+          "amount2024": 0
+        },
+        {
+          "sno": 5,
+          "code": "06-05-i",
+          "description": "Plain cement concrete 1:4:8",
+          "unit": "CUM",
+          "quantity": 11.13,
+          "rate2025": 12340.56,
+          "amount2025": 137350.43,
+          "rate2024": 11471.96,
+          "amount2024": 127682.91
+        },
+        {
+          "sno": 6,
+          "code": "11-09-b",
+          "description": "Cement plaster 1:4, up to 20 ft, 1/2 in thick",
+          "unit": "m2",
+          "quantity": 279.64,
+          "rate2025": 519.49,
+          "amount2025": 145270.18,
+          "rate2024": 483.05,
+          "amount2024": 135080.1
+        }
+      ],
+      "grand_total_2025": 1166002.91,
+      "grand_total_2024": 1058439.75
+    },
+    "26": {
+      "items": [
+        {
+          "sno": 1,
+          "code": "07-05-a-03",
+          "description": "1st class brickwork, GF, cement sand mortar 1:4",
+          "unit": "CUM",
+          "quantity": 30.79,
+          "rate2025": 18128.7,
+          "amount2025": 558182.67,
+          "rate2024": 16680.13,
+          "amount2024": 513581.2
+        },
+        {
+          "sno": 2,
+          "code": "12-70-a",
+          "description": "MS sheet 16-gauge box-type chowkats",
+          "unit": "m",
+          "quantity": 24.99,
+          "rate2025": 2139.62,
+          "amount2025": 53469.1,
+          "rate2024": 1442.69,
+          "amount2024": 36052.82
+        },
+        {
+          "sno": 3,
+          "code": "12-08-c",
+          "description": "First class deodar wood joinery, 1.5 in thick",
+          "unit": "m2",
+          "quantity": 8.36,
+          "rate2025": 30903.75,
+          "amount2025": 258355.35,
+          "rate2024": 28002.66,
+          "amount2024": 234102.24
+        },
+        {
+          "sno": 4,
+          "code": "12-65-a-06",
+          "description": "Aluminium sliding window, premium, 2 mm, 4 in",
+          "unit": "m2",
+          "quantity": 0,
+          "rate2025": 16369.48,
+          "amount2025": 0,
+          "rate2024": 15817.18,
+          "amount2024": 0
+        },
+        {
+          "sno": 5,
+          "code": "06-05-i",
+          "description": "Plain cement concrete 1:4:8",
+          "unit": "CUM",
+          "quantity": 11.13,
+          "rate2025": 12340.56,
+          "amount2025": 137350.43,
+          "rate2024": 11471.96,
+          "amount2024": 127682.91
+        },
+        {
+          "sno": 6,
+          "code": "11-09-b",
+          "description": "Cement plaster 1:4, up to 20 ft, 1/2 in thick",
+          "unit": "m2",
+          "quantity": 280.57,
+          "rate2025": 519.49,
+          "amount2025": 145753.31,
+          "rate2024": 483.05,
+          "amount2024": 135529.34
+        }
+      ],
+      "grand_total_2025": 1153110.86,
+      "grand_total_2024": 1046948.51
+    }
+  }
+}
