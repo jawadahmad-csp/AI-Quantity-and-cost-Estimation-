@@ -98,14 +98,15 @@ Built by `code/redo_build_data_1000.py`, which verifies the per-class
 label counts against the expected manifest before writing
 `build_manifest.json`. Class order: 0 Column, 1 Door, 2 Wall, 3 Window.
 
-## Ground truth — corrected workbooks
+## Ground truth — corrected workbooks (provisional reference)
 
-The cost ground truth is 205 corrected workbooks (Room 1–135, Floor
-1–35, Wall 1–35), produced by auditing the original workbooks and fixing
-1,673 errors (wrong wall inputs, a plaster formula that overstated by
-Rs 381,447.28, a mortar factor applied twice, an undefined total, and
-Rooms 25/26 being the same room twice). The originals were never touched.
-The corrected grand totals for the test rooms are:
+The cost ground truth for the earlier comparison runs is 205 corrected
+workbooks (Room 1–135, Floor 1–35, Wall 1–35), produced by auditing the
+original workbooks and fixing 1,673 errors (wrong wall inputs, a plaster
+formula that overstated by Rs 381,447.28, a mortar factor applied twice,
+an undefined total, and Rooms 25/26 being the same room twice). The
+originals were never touched. The corrected grand totals for the test
+rooms are:
 
 | Room | Corrected grand total (Rs) |
 |---|---|
@@ -115,6 +116,30 @@ The corrected grand totals for the test rooms are:
 | 16 | 669,995.85 |
 | 25 | 800,304.24 |
 | 26 | 891,696.38 (same room as 25 — excluded from means) |
+
+**Ground-truth correction (7 December 2026).** Those workbooks belong
+to the dark (thesis) drawings. They are a **provisional** reference for
+the current research, not the primary one: the corrected primary
+evaluation (97.03%, see `docs/results.md`) scores the system against
+Jawad's independently verified drawing-based quantities for the **white
+QTO drawings** — the same drawings the system reads. That reference is
+in the repository at `code/pipeline/reference/verified_reference.json`
+(MRS 2025 main basis; MRS 2024 for comparison):
+
+| Room | Verified total, MRS 2025 (Rs) | Verified total, MRS 2024 (Rs) |
+|---|---|---|
+| 2 | 268,963.76 | 244,068.17 |
+| 9 | 473,753.14 | 433,509.55 |
+| 10 | 556,309.77 | 506,272.60 |
+| 16 | 1,212,017.16 | 1,094,409.60 |
+| 25 | 1,166,002.91 | 1,058,439.75 |
+| 26 | 1,153,110.86 | 1,046,948.51 |
+
+An earlier reported accuracy of 47.90% (52.10% mean absolute error) is
+withdrawn — it compared BOQs generated from the dark thesis drawings
+against these white-drawing quantities, i.e. two different drawing sets
+that happen to share Room numbers. It measured the drawing-set
+difference, not system accuracy.
 
 ## What is not in this repository
 
@@ -135,6 +160,14 @@ The corrected grand totals for the test rooms are:
 
 The dataset (44 real drawings, 1,000 computer-generated drawings,
 corrected workbooks) and the trained weights are provided as files in a
-public deposit on Zenodo, with a DOI and download link to be added here
-when the deposit is published with the paper. Until then, they are
-available from the authors on request, for research use.
+public deposit on Zenodo:
+
+- **DOI: 10.5281/zenodo.24905285**
+- **https://zenodo.org/records/24905285**
+
+The deposit (v1.0, published 7 December 2026, CC-BY-4.0) holds 8 files
+(~246 MB): the real drawings, the generated drawings, the corrected
+workbooks, deposit documents, and the trained weights for YOLOv8s
+(Run 2), YOLOv8n, YOLO11s and Faster R-CNN. The Mask R-CNN weights are
+not in the deposit (still on the Colab runtime) — available on request,
+to be added in a future deposit version.

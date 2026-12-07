@@ -2,9 +2,73 @@
 
 All numbers below are measured on the **locked test-6** — six original
 drawings (Rooms 2, 9, 10, 16, 25, 26), 89 labels, 4 classes (Column,
-Door, Wall, Window). Every model was evaluated **once** on it. Cost
-accuracy is measured on the 5 unique test rooms (Room 26 is the same
-room as Room 25 and is excluded from every mean), priced at MRS 2024.
+Door, Wall, Window). Every model was evaluated **once** on it.
+
+## Corrected primary evaluation — Faster R-CNN, white drawings, fixed logic
+
+This is the headline evaluation. The BOQ pipeline runs on the **white
+QTO drawings** (the current research data) with the fixed quantity
+logic (fixes F1–F7, `code/redo_boq_fixed.py`), using Faster R-CNN
+detections, and is scored against Jawad's independently verified
+drawing-based quantities for the **same** drawings
+(`code/pipeline/reference/verified_reference.json`). Priced at MRS 2024.
+
+| | All 6 rooms | Excl. Room 26 |
+|---|---|---|
+| **Total cost accuracy** | **97.03%** | **97.20%** |
+| Mean absolute total error | 2.97% | 2.80% |
+| Aggregate total error | −2.76% | — |
+
+Per-item MAPE (quantity):
+
+| Item | All 6 rooms | Excl. Room 26 |
+|---|---|---|
+| Brickwork | 4.32% | 4.18% |
+| Chowkat | 0.02% | 0.02% |
+| Joinery | 0.05% | 0.05% |
+| PCC | 3.05% | 2.12% |
+| Plaster | 1.29% | 0.85% |
+
+Per-room total errors (MRS 2024): Room 2 −5.54%, Room 9 −2.95%, Room
+10 −0.70%, Room 16 −0.99%, Room 25 −3.81%, Room 26 −3.84%. All errors
+are under-estimates — there is no error cancellation in the total. The
+largest remaining drivers are the approximate scale for Rooms 25/26
+(no OCR dimension line read; centreline −3.3%, floor −7.7%) and one
+extra column detected in Rooms 2/9/10 (brickwork −5 to −7.5%).
+
+Detection counts on the white images (Faster R-CNN, after wall merging,
+vs actual W/D/Win/C): Room 2: 4/1/0/5 vs 4/1/0/4; Room 9: 4/1/0/9 vs
+4/1/0/8; Room 10: 4/1/1/1 vs 4/1/1/0 (one extra column each); Room 16:
+6/2/5/8 — **perfect**; Room 25: 6/3/2/6 — **perfect**; Room 26:
+6/2/3/6 — **perfect**. Faster R-CNN's mAP50 1.000 does translate to
+correct counts on the white images.
+
+### Withdrawn figure — the 52.10% / 47.90% comparison
+
+An earlier reported accuracy of 47.90% (52.10% mean absolute error) is
+**withdrawn**. The BOQ pipeline (`code/redo_boq.py`) runs on the **dark
+thesis Rooms drawings**, while the quantities it was scored against were
+derived from the **white QTO drawings**. These are different drawings
+that happen to share the same Room numbers (dark Room 2 is a 22′×15′
+room; white Room 2 is a 10′×10′ room), so the comparison measured the
+difference between two drawing sets, not system accuracy. The corrected
+evaluation above compares the same (white) drawings on both sides. The
+withdrawn figures are kept in this document only where they are needed
+to record what was previously reported.
+
+The seven quantity-logic fixes (F1–F7) behind the corrected evaluation:
+F1 per-door/per-window quantities scale by the detected count; F2 OCR
+dimensions validated against detected geometry; F3 no item for a class
+with 0 detections; F4 plaster included whenever walls exist; F5
+dashed-line beams excluded from wall quantities; F6 concrete mix from
+the project specification (PCC 1:4:8 consistently), never assumed
+per-room; F7 columns/beams/openings deducted without double-counting.
+Two corrections found while building the fixed logic: MRS rates are
+metric, so feet convert (volumes CFT→CUM /35.3147, areas SFT→SQM
+/10.7639, lengths RFT→RM /3.28084); and window chowkat is all four sides
+including the sill (16 ft), not 12 ft. Materials are wooden windows
+throughout (no aluminium) and PCC 1:4:8 throughout, per the project
+scope boundary.
 
 ## Detection
 
@@ -15,13 +79,22 @@ room as Room 25 and is excluded from every mean), priced at MRS 2024.
 | YOLOv8s, Run 2 (1,000) | 1,000 gen + 30 real | 0.847 | 0.632 | 0.952 | 0.751 | 0.862 | 72 / 6 / 17 |
 | YOLOv8n (1,000) | 1,000 gen + 30 real | 0.813 | 0.546 | 0.912 | 0.697 | 0.790 | 62 / 6 / 27 |
 | YOLO11s (1,000) | 1,000 gen + 30 real | 0.801 | 0.586 | 0.956 | 0.730 | 0.828 | 65 / 3 / 24 |
-| Faster R-CNN (Kaggle, COCOeval) | 1,000 gen + 30 real | 0.917 | 0.675 | — | — | — | — |
+| Faster R-CNN (rat, ResNet50-FPN) | 1,000 gen + 30 real | **1.000** | 0.777 | 0.957 | 1.000 | 0.978 | 89 / 4 / 0 |
+| Mask R-CNN (Colab T4, ResNet50-FPN) | 1,000 gen + 30 real | 0.999 | 0.795 | 0.926 | 0.989 | 0.957 | 88 / 7 / 1 |
 
 Precision, recall and F1 are at confidence 0.25, IoU 0.5, by greedy
-matching. The Faster R-CNN row is detection only, measured with COCOeval
-on Kaggle's free GPU — a different evaluator from the Ultralytics
-validation used for the YOLO runs — so the gap is indicative until its
-per-class numbers and BOQ cost land.
+matching (R-CNN rows: COCO mAP; P/R/F1 by the same greedy method).
+Faster R-CNN (rat, 12 epochs, seed 42, batch 2, full fine-tune, Quadro
+P1000, ~5.6 h, final loss 0.153; final validation on real-valid-8: AP50
+0.909) is the complete run — the earlier Kaggle Faster R-CNN figure
+(AP50 0.917, COCOeval, T4 x2) is superseded by it. Mask R-CNN (Colab
+T4, 12 epochs, seed 42, batch 2, full fine-tune, ~1 h 59 m, loss
+0.857 → 0.243; final validation on real-valid-8: mAP50 0.9456) is the
+complete run. Its masks are box-derived — the dataset has no
+pixel-level masks — so the reported metric is box mAP, not
+segmentation. Note: the two Mask R-CNN evaluation JSONs were read from
+the Colab notebook's own summary-cell output (verified); the files were
+not confirmed downloaded from the Colab runtime.
 
 Per-class F1 (test-6, confidence 0.25):
 
@@ -32,11 +105,20 @@ Per-class F1 (test-6, confidence 0.25):
 | YOLOv8s, Run 2 | 0.793 | 1.000 | 0.944 | 0.588 |
 | YOLOv8n | 0.692 | 0.947 | 0.901 | 0.400 |
 | YOLO11s | 0.692 | 1.000 | 0.928 | 0.625 |
+| Faster R-CNN (rat) | 0.955 | 1.000 | 0.986 | 1.000 |
+| Mask R-CNN (Colab) | 0.970 | 1.000 | 0.935 | 0.952 |
 
-**Window is the weakest class everywhere** (recall 27–45%). Windows are
-small (~23×13 px) and the model misses most of them.
+**Window is the weakest class across the YOLO runs** (recall 27–45%).
+Windows are small (~23×13 px) and the model misses most of them. Mask
+R-CNN is the exception: Window F1 0.9524, recall 0.9091 — the best
+window recall of any model.
 
-## Cost accuracy
+## Cost accuracy — provisional workbook reference (all models)
+
+These figures were scored against the corrected thesis workbooks, which
+belong to the dark (thesis) drawings. They are **provisional** as a
+measure of the current research — the corrected primary evaluation above
+is the headline. They are kept here for the full model comparison.
 
 | Model | MAPE | RMSE (Rs) | Cost accuracy |
 |---|---|---|---|
@@ -44,27 +126,169 @@ small (~23×13 px) and the model misses most of them.
 | YOLO11s | 3.28% | 29,768.72 | 96.72% |
 | YOLOv8n | 8.37% | 74,808.88 | 91.63% |
 | YOLOv8s, Run 2 | 9.99% | 87,240.24 | 90.01% |
+| Faster R-CNN (rat) | 39.46% | 278,499.45 | 60.54% |
+| Mask R-CNN (Colab) | 49.48% | 359,100.72 | 50.52% |
 
 Per-room errors (AI grand total vs corrected manual grand total):
 
-| Room | Manual (Rs) | Run 1b | Run 2 | YOLOv8n | YOLO11s |
+| Room | Manual (Rs) | Run 1b | Run 2 | YOLOv8n | YOLO11s | Faster R-CNN | Mask R-CNN |
+|---|---|---|---|---|---|---|---|
+| 2 | 549,648.69 | −1.59% | −4.35% | −7.00% | −1.59% | +51.08% | +59.75% |
+| 9 | 698,810.80 | −4.16% | +17.59% | −4.16% | +8.61% | +55.47% | +31.24% |
+| 10 | 701,259.63 | −3.39% | −4.91% | −2.82% | −2.82% | +46.61% | +52.48% |
+| 16 | 669,995.85 | −1.39% | +5.54% | +22.99% | −1.39% | +27.94% | +86.23% |
+| 25 | 800,304.24 | −3.15% | −17.58% | +4.89% | +2.00% | +16.20% | +17.70% |
+| 26 (dup, not in mean) | 891,696.38 | −9.40% | +20.78% | +11.50% | +14.82% | +48.89% | +54.36% |
+
+## OCR dimension reading — comparison (measured, 6 test rooms)
+
+Three OCR engines tested on the same 6 test-room drawings (rat CPU).
+Ground truth is the text actually printed on each drawing (the project
+legend + the dimension lines), read by eye.
+
+| | Legend (42 lines) | Dimension lines, distinct (10) | Dimension lines, per wanted (18) | Speed (mean/room) |
+|---|---|---|---|---|
+| **PP-OCRv6** (RapidOCR v3) | **42/42 = 100%** | **9/10 = 90%** | **16/18 = 89%** | 5.0 s |
+| PP-OCRv4 (rapidocr-onnxruntime 1.4.4) | 42/42 = 100% | 6/10 = 60% | 11/18 = 61% | 2.1 s |
+| EasyOCR 1.7.2 (incumbent) | 42/42 = 100% | 3/10 = 30% | 5/18 = 28% | 11.2 s |
+
+PP-OCRv6 is 3× EasyOCR on dimension lines and 2.2× faster. It reads
+the L-shape dimensions EasyOCR misses entirely (14′-3″, 20′-3″,
+39′-3″ on Rooms 25/26); EasyOCR reads no dimension line on Rooms 25/26
+(0/4) or Room 16 (0/4). PP-OCRv6's only miss is Room 16's 39′-3″ (both
+instances, garbled). Surya OCR and GOT-OCR 2.0 were researched but not
+tested (both need ~4 GB VRAM; Surya's weights carry a commercial
+restriction). TrOCR is recognition-only, not a full pipeline, and was
+not tested.
+
+**The key finding: the OCR was not the main problem.** All three OCRs
+read the legend correctly, and the legend contains every value the BOQ
+needs (wall height 10 ft, door 3′×7′, window 4′×4′, slab 6″, wall 9″).
+The system's wrong values (wall height 15/16 ft, floor 29.5×22.5 ft,
+door 3.5 ft, window 2.416×5.416) did not come from misreading the
+legend — they came from the pipeline **not using the legend** and
+deriving dimensions from pixel measurements. The fix that actually
+corrects the BOQs is to **parse the legend** (works with any OCR;
+PP-OCRv6 makes it most reliable). The integration module is
+`code/ocr_rapid.py` (PP-OCRv6 first, EasyOCR fallback; `pip install
+rapidocr`, ~30 MB of ONNX models auto-downloaded).
+
+Correction to the earlier statement: the paper's "OCR 100% precision"
+was measured against the thesis-era workbooks, not the drawings. The
+correct statement is: all three OCRs read the printed legend correctly
+(42/42); PP-OCRv6 reads 90% of the distinct dimension-line values vs
+30% for EasyOCR.
+
+Downstream effect of parsing the legend (illustration, vs Jawad's
+verified quantities): Room 10 PCC error +215% → 0% (floor 29.5×28.5 →
+20×20 ft); Room 2 PCC error +939% → 0%. Door chowkat and joinery become
+exact in both rooms. What legend parsing does not fix: wall lengths,
+counts, and items for a class with 0 detections — those are the F1–F7
+fixes.
+
+## Improvement round — DONE, both attempts negative (2026-12-07)
+
+Run on the Run 2 YOLOv8s checkpoint (`code/redo_tune.py`; tuning set:
+real-valid-8 + 6 non-test Rooms drawings, Rooms 1, 3, 5, 7, 11, 13.
+Test-6 was never touched for tuning).
+
+- **Part A — wall-merging grid search (72 combinations): NO meaningful
+  improvement. Defaults kept.** Best combination (gap 60, line 5, short
+  0.20, contained 0.70) beats the defaults by exactly one wall on one
+  image (Room_20: 7 merged = ground truth 7, vs defaults 6). Per the
+  "prefer defaults on a tie" rule, the defaults stand —
+  `code/redo_boq.py` is unchanged. The model under-detects walls, and
+  merging cannot create a wall the detector missed.
+- **Part B — window confidence-threshold sweep (0.10–0.25, Window
+  only): NO effect. No threshold adopted.** Identical numbers at every
+  threshold (Window P 0.955, R 0.350, F1 0.512). Lowering the threshold
+  detects zero additional windows — there are no window detections with
+  confidence between 0.10 and 0.25. The window recall gap is a model
+  capability gap, not a threshold problem.
+
+## Timed comparison — MEASURED (2026-12-07)
+
+Run 1b YOLOv8s-dark checkpoint, 6 locked test-6 rooms
+(`code/redo_time.py`): **mean steady-state system time 1.34 s per room**
+(0.022 min/room) — detection 0.05–1.3 s, OCR 0.94–1.31 s, BOQ compute
+<0.01 s. Per-room totals: Room 2: 2.61 s (includes first-call warmup),
+Room 9: 1.01 s, Room 10: 1.10 s, Room 16: 1.08 s, Room 25: 1.03 s,
+Room 26: 1.19 s. Time reduction vs the 45-minute manual figure:
+**99.95%**. The thesis's 1.8 min/room figure is **not** reproduced — the
+pipeline compute is ~80× faster than claimed. Including one-time
+initialisation amortised over the run, ~6.2 s/room (0.103 min/room),
+99.77% reduction. The "87% faster" figure is wrong arithmetic and is
+never used (45 → 1.8 min would be 96%; the measured 45 → 0.022 min is
+99.95%).
+
+## 5-fold cross-validation — COMPLETE (2026-12-07)
+
+Five folds over the 44 real images (9, 9, 9, 9, 8). Each fold trains
+YOLOv8s 60 epochs (seed 42, imgsz 640, batch 8) on 100
+computer-generated white images (stratified, same 100 for all folds) +
+the other 35 real images, and validates on the held-out fold
+(final-validation mAP@50). Total training 9,891 s (~2.75 h). The run
+survived a link drop and a battery low of 14%.
+
+| Fold | mAP@50 | mAP@50–95 | Precision | Recall | Training (s) |
 |---|---|---|---|---|---|
-| 2 | 549,648.69 | −1.59% | −4.35% | −7.00% | −1.59% |
-| 9 | 698,810.80 | −4.16% | +17.59% | −4.16% | +8.61% |
-| 10 | 701,259.63 | −3.39% | −4.91% | −2.82% | −2.82% |
-| 16 | 669,995.85 | −1.39% | +5.54% | +22.99% | −1.39% |
-| 25 | 800,304.24 | −3.15% | −17.58% | +4.89% | +2.00% |
-| 26 (dup, not in mean) | 891,696.38 | −9.40% | +20.78% | +11.50% | +14.82% |
+| 0 | 0.6508 | 0.4450 | 0.9112 | 0.5586 | 1,418 |
+| 1 | 0.6733 | 0.4844 | 0.8078 | 0.5769 | 1,403 |
+| 2 | 0.7980 | 0.5568 | 0.8927 | 0.6821 | 1,790 |
+| 3 | 0.8481 | 0.6100 | 0.8757 | 0.7301 | 3,301 |
+| 4 | 0.7783 | 0.5372 | 0.8000 | 0.6771 | 1,979 |
+| **Mean** | **0.7497** | **0.5267** | **0.8575** | **0.6450** | **1,978** |
+| Range | 0.6508–0.8481 | | | | |
 
-## OCR dimension reading
+**Honest reading:** the CV mean (0.7497) is well below the test-6
+mAP50 (Run 1b 0.873, Run 2 0.847). Each fold validates on held-out real
+rooms the model never saw in training (8–9 real images per fold),
+while the test-6 models were trained on 30 real images + 1,000
+generated. The CV measures generalisation to unseen real drawings; the
+test-6 numbers measure the best-trained models on the locked test set.
+The CV does **not** confirm the test-6 numbers — it tempers them. The
+wide fold range (0.6508–0.8481) shows the result depends strongly on
+which real rooms are held out (small real dataset). Note: the CV
+protocol (100 generated + 35 real per fold) is not the same training
+set as Run 1b (230 train images, dark-inclusive) or Run 2 (1,000+30) —
+compare with care.
 
-EasyOCR read all needed dimensions in all 6 test rooms, with 100%
-precision on the values read (every extracted value matches the corrected
-workbooks, except a 0.52 floor-thickness misread in Rooms 2 and 16 — a
-~4% error on the small PCC item only, kept as-is). Both walls were read
-correctly in 6/6 rooms. Room 9's wall height reads 16, which is the
-**corrected** workbook value (the original said 15) — the drawing is
-the source of truth.
+## Unified pipeline — data transfer between models
+
+`code/pipeline/` is the unified, model-agnostic pipeline (built
+2026-12-07): one standard detection-output schema (v1.0 — image id and
+size; per-detection class, pixel and normalised bounding box,
+confidence, model name/version), one BOQ generator consuming only that
+schema (with the F1–F7 fixed logic), thin per-model adapters (YOLO
+family, R-CNN family), input validation that fails loudly, and stage
+logging so every BOQ is traceable to its detection document. Full audit
+of the old data flow in `code/pipeline/data-flow-audit.md` (15
+mismatches found, including: the BOQ never read the stored evaluated
+predictions — it re-ran detection inline; the evaluated mAP and the
+BOQ's detection were measured on different images; no shared schema or
+validation; rates hardcoded to MRS 2024 only; OCR dimensions used
+without validation).
+
+End-to-end test on the 6 test rooms (dark Rooms drawings, CPU only,
+scored against Jawad's verified quantities, MRS 2025):
+
+| Model | Mean abs. total error | Cost accuracy |
+|---|---|---|
+| YOLOv8s Run 2 | 20.96% | 79.04% |
+| Faster R-CNN | 48.96% | 51.04% |
+
+Per-item MAPE: brickwork 16.25% / 43.66%, chowkat 62.12% / 82.29%,
+joinery 78.62% / 152.43%, PCC **2.14%** / **2.14%**, plaster 14.29% /
+43.40% (YOLOv8s / Faster R-CNN). Baseline (old Run 2 BOQ, before the
+F1–F7 fixes, same reference): 52.10% mean abs. error, 47.90% accuracy
+— the fixed logic cuts the YOLOv8s error by more than half and PCC from
+231% to 2.14%. Note: these pipeline figures are on the **dark**
+drawings scored against the white-drawing reference (still mismatched);
+the corrected primary evaluation (97.03%) is on the **white** drawings,
+same on both sides. Headline finding, confirmed on the BOQ's own input
+images: **detection mAP does not predict BOQ accuracy** — Faster R-CNN
+has the best mAP (1.000) but the worst BOQ accuracy here (51.04%),
+because it splits walls into 11–12 fragments where the drawing has 4–6.
 
 ## Baselines
 
@@ -84,9 +308,14 @@ head-to-head (different test sets), and the paper says so.
 
 1. **Detection and cost do not move together.** YOLO11s has the lowest
    detection score of the YOLO models (mAP@50 0.801) but the second-best
-   cost accuracy (96.72%). The BOQ depends on detection *counts* on the
-   dark Rooms drawings, and YOLO11s counts well there. Cost accuracy
-   does not track mAP.
+   cost accuracy (96.72%). Faster R-CNN has perfect detection (1.000)
+   but the worst workbook-scored cost (60.54%); Mask R-CNN is
+   near-perfect on detection (0.999) and worst on cost (50.52%). The
+   BOQ depends on detection *counts* on the dark Rooms drawings, and
+   the R-CNN models over-detect wall segments there. Cost accuracy
+   does not track mAP. On the white drawings, the corrected evaluation
+   shows Faster R-CNN *is* the best BOQ model (97.03%) — the paradox
+   is specific to the dark drawings, where the R-CNN splits walls.
 2. **Scaling the generated data 10× did not improve the end-to-end
    result.** Run 2 (1,000 generated drawings, fixed renderer) scores
    lower than Run 1b on both detection (0.847 vs 0.873) and cost
@@ -103,16 +332,30 @@ head-to-head (different test sets), and the paper says so.
    as if the training data were equal.
 4. **The test set is small.** 6 images, 89 labels. A 0.026 mAP gap
    (Run 2 vs Run 1b) is within noise on this set. The numbers are real
-   measurements, not large-sample results.
+   measurements, not large-sample results. The 5-fold CV (mean mAP50
+   0.7497) tempers the test-6 figures.
+5. **The OCR was not the main problem.** All three OCRs read the legend
+   correctly; the pipeline was not using it. Parsing the legend is the
+   fix that corrects the BOQs (see the OCR comparison above).
+6. **The ground-truth reference matters as much as the model.** Scoring
+   dark-drawing BOQs against white-drawing quantities produced a
+   spurious 47.90% accuracy that measured the drawing-set difference,
+   not the system. The corrected evaluation (same drawings both sides)
+   is 97.03%.
 
-## In progress (not yet measured — no numbers are claimed)
+## Still open (not yet measured — no numbers are claimed)
 
-- Faster R-CNN on the research laptop (epoch 6/12 at last check).
-- Mask R-CNN on Google Colab (T4).
-- Improvement round: wall-merging re-tuning on the validation set, one
-  bounded window fix (lower confidence threshold for Window only).
-- Timed manual-vs-system comparison (thesis claim: 45 min → 1.8 min per
-  room = 96% less time; to be measured).
-- 5-fold cross-validation over the 44 real images.
+- Mask R-CNN weights are not in the Zenodo deposit (still on the Colab
+  runtime); the two Mask R-CNN evaluation JSONs were not confirmed
+  downloaded from Colab.
+- YOLO26 and RF-DETR (paper #2, the model-comparison paper) — notebooks
+  in `code/paper2/`; their numbers are not yet measured.
+- Rooms 25/26 scale is approximate (no OCR dimension line read) — the
+  main remaining error source in the corrected evaluation (−3 to −8%).
+  A targeted upscaled OCR of their dimension-line region would fix it.
+- One extra column is detected in Rooms 2/9/10 (Faster R-CNN false
+  positive); filtering columns not on a wall corner would help.
+- The evaluation should be re-run on the Rooms (dark) drawings so the
+  reported mAP describes the BOQ's actual input images.
 
-These will be added here when they land.
+Last updated: 7 December 2026.
