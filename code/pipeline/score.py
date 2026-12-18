@@ -3,7 +3,7 @@
 Usage:
   python score.py --boq output/boq_frcnn.json --reference reference/verified_reference.json [--basis 2025|2024]
 
-The reference is Jawad's independently verified drawing-derived quantities
+The reference is the first author's author-verified drawing-derived quantities
 (boq-corrected-6-rooms.xlsx) — NOT the thesis workbooks (which are a
 different dataset and a mismatched reference; see the BOQ correction
 report). The scorer reports, per room and overall:

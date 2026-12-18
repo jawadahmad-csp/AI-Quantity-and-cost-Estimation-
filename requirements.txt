@@ -12,8 +12,8 @@
 torch
 torchvision
 ultralytics==8.3.203
-easyocr
-rapidocr
+easyocr==1.7.2
+rapidocr==3.10.0  # PP-OCRv6 comparison only; priced runs used EasyOCR
 pycocotools
 openpyxl
 numpy

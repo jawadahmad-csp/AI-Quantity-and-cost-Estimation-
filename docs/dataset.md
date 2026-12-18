@@ -46,7 +46,7 @@ Revit add-in from a room specification and exported as drawings. 100
 distinct plans: 41 single rectangular rooms, 31 L-shaped rooms, 28
 complex multi-room plans. 1,741 COCO annotations (Wall 540, Column 581,
 Door 253, Window 367). Verified quantities at MRS 2025, grand total
-Rs 93,769,331.85 (verified in eight independent passes). No model was
+about Rs 93.77 million (author-verified quantities). No model was
 trained or tuned on these rooms; they are test data only. The rooms are
 regular and clean compared with drawings from real construction projects,
 and no evaluation in this study uses drawings from a real project.
@@ -115,7 +115,7 @@ Built by `code/redo_build_data_1000.py`, which verifies the per-class
 label counts against the expected manifest before writing
 `build_manifest.json`. Class order: 0 Column, 1 Door, 2 Wall, 3 Window.
 
-## Ground truth — corrected workbooks (provisional reference)
+## Archive — thesis-era workbooks (provisional reference, removed from deposit)
 
 The cost ground truth for the earlier comparison runs is 205 corrected
 workbooks (Room 1–135, Floor 1–35, Wall 1–35), produced by auditing the
@@ -138,7 +138,7 @@ rooms are:
 to the dark (thesis) drawings. They are a **provisional** reference for
 the current research, not the primary one: the corrected primary
 evaluation (97.03%, see `docs/results.md`) scores the system against
-Jawad's independently verified drawing-based quantities for the **white
+the first author's author-verified drawing-based quantities for the **white
 QTO drawings** — the same drawings the system reads. That reference is
 in the repository at `code/pipeline/reference/verified_reference.json`
 (MRS 2025 main basis; MRS 2024 for comparison):
@@ -169,9 +169,9 @@ difference, not system accuracy.
   in the dataset deposit (see Availability below). The pretrained base
   weights are also listed in the README for anyone who wants to train
   from scratch.
-- **The corrected workbooks** (205 files). They are supplied in the
-  dataset deposit. The test-room grand totals above are the values the
-  BOQ evaluation compares against.
+- Thesis-era workbooks are **not** in Zenodo version 4.2 and are not
+  the reference for any paper result; the section above is archive
+  history only.
 
 ## Availability
 
@@ -181,8 +181,10 @@ deposit on Zenodo:
 - **DOI: 10.5281/zenodo.24905284** (concept DOI, always the latest version)
 - **https://doi.org/10.5281/zenodo.24905284**
 
-Version 4.0 (DOI: 10.5281/zenodo.24981965), the version cited in the
-paper, holds 16 files: 144 annotated Revit drawings (the 44 QTO
-drawings and the 100 Revit test rooms), 1,000 computer-generated
-drawings, 205 corrected workbooks, and trained weights for the four
-detectors.
+Version 4.2 (DOI: 10.5281/zenodo.25398261), the version cited in the
+paper, holds 18 files under CC BY 4.0: 144 annotated Revit drawings
+(the 44 QTO drawings and the 100 Revit test rooms), 1,000
+computer-generated drawings, Revit models and verified quantities for
+RT001-RT100 in eight packs, trained weights for the four detectors in
+the 106-room comparison (Run 1b weights are not deposited), and the
+deposit README, metadata, licence and checksum files.

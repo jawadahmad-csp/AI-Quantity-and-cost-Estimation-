@@ -1,6 +1,6 @@
 # Results
 
-All numbers below are measured on the **locked test-6** — six original
+All numbers below are measured on the **test-6 (held out of training/tuning)** — six original
 drawings (Rooms 2, 9, 10, 16, 25, 26), 89 labels, 4 classes (Column,
 Door, Wall, Window). Every model was evaluated **once** on it.
 
@@ -9,7 +9,7 @@ Door, Wall, Window). Every model was evaluated **once** on it.
 This is the headline evaluation. The BOQ pipeline runs on the **white
 QTO drawings** (the current research data) with the fixed quantity
 logic (fixes F1–F7, `code/redo_boq_fixed.py`), using Faster R-CNN
-detections, and is scored against Jawad's independently verified
+detections, and is scored against the first author's author-verified
 drawing-based quantities for the **same** drawings
 (`code/pipeline/reference/verified_reference.json`). Priced at MRS 2024.
 
@@ -117,6 +117,8 @@ window recall of any model.
 
 ## Cost accuracy — provisional workbook reference (all models)
 
+> **Archive banner:** historical provisional comparison only; not a paper result, workbooks not in Zenodo v4.2, do not quote as system accuracy.
+
 These figures were scored against the corrected thesis workbooks, which
 belong to the dark (thesis) drawings. They are **provisional** as a
 measure of the current research — the corrected primary evaluation above
@@ -152,7 +154,7 @@ distinct plans; 1,741 annotations — Wall 540, Column 581, Door 253,
 Window 367; verified quantities at MRS 2025, grand total
 Rs 93,769,331.85). Detection scored COCO-style (confidence 0.25); BOQ
 with the fixed quantity logic (F1–F7), thickness scale, no QTO
-correction, MRS 2025. Mask R-CNN is not in this comparison — its
+correction, MRS 2025. **Mask R-CNN archive note:** Mask R-CNN rows elsewhere in this repository are archived test-6 measurements (weights not deposited, not in the 106-room comparison or the paper headline); `code/paper2/` notebooks are for a future paper and report no results here. Mask R-CNN is not in this comparison — its
 weights are still on the Colab runtime and could not be downloaded.
 Scorer: `code/eval-106/`.
 
@@ -279,18 +281,16 @@ Test-6 was never touched for tuning).
 
 ## Timed comparison — MEASURED (2026-12-07)
 
-Run 1b YOLOv8s-dark checkpoint, 6 locked test-6 rooms
+Run 1b YOLOv8s-dark checkpoint, 6 test-6 (held out of training/tuning) rooms
 (`code/redo_time.py`): **mean system time 1.34 s per room including the first-call warm-up** (steady state **1.08 s per room** excluding warm-up, the figure reported in the paper)
 (0.022 min/room) — detection 0.05–1.3 s, OCR 0.94–1.31 s, BOQ compute
 <0.01 s. Per-room totals: Room 2: 2.61 s (includes first-call warmup),
 Room 9: 1.01 s, Room 10: 1.10 s, Room 16: 1.08 s, Room 25: 1.03 s,
-Room 26: 1.19 s. Time reduction vs the 45-minute manual figure:
-**99.95%**. The thesis's 1.8 min/room figure is **not** reproduced — the
-pipeline compute is ~80× faster than claimed. Including one-time
-initialisation amortised over the run, ~6.2 s/room (0.103 min/room),
-99.77% reduction. The "87% faster" figure is wrong arithmetic and is
-never used (45 → 1.8 min would be 96%; the measured 45 → 0.022 min is
-99.95%).
+Room 26: 1.19 s. No percentage reduction is claimed against the
+thesis-reported 45 min manual figure: that figure covers hand
+quantity and cost estimation, a different scope from timed GPU
+compute with models loaded. Including one-time initialisation
+amortised over the run, ~6.2 s/room.
 
 ## 5-fold cross-validation — COMPLETE (2026-12-07)
 
@@ -316,7 +316,7 @@ mAP50 (Run 1b 0.873, Run 2 0.847). Each fold validates on held-out author-prepar
 rooms the model never saw in training (8–9 author-prepared images per fold),
 while the test-6 models were trained on 30 author-prepared images + 1,000
 generated. The CV measures generalisation to unseen author-prepared drawings; the
-test-6 numbers measure the best-trained models on the locked test set.
+test-6 numbers measure the best-trained models on the held-out test set.
 The CV does **not** confirm the test-6 numbers — it tempers them. The
 wide fold range (0.6508–0.8481) shows the result depends strongly on
 which author-prepared rooms are held out (small author-prepared dataset). Note: the CV

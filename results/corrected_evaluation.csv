@@ -1,5 +1,5 @@
 # Corrected primary evaluation — Faster R-CNN, white QTO drawings, fixed quantity logic (F1-F7)
-# Scored against Jawad's independently verified drawing-based quantities for the same drawings
+# Scored against the first author's author-verified drawing-based quantities for the same drawings
 # (code/pipeline/reference/verified_reference.json), MRS 2024 basis. 7 December 2026.
 # The earlier 52.10% mean absolute error / 47.90% accuracy is WITHDRAWN: it compared
 # dark-thesis-drawing BOQs against white-QTO-drawing quantities (different drawings,

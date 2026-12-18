@@ -31,8 +31,8 @@ code/quantities/RT001.json ... RT100.json    per-room Revit quantities
 
 The verified QTO reference quantities are embedded in the script as
 `QTO_REF`. The 106-room data is not in this repository. It is in the
-Zenodo deposit cited in the paper (version 4.0,
-DOI 10.5281/zenodo.24981965; concept DOI 10.5281/zenodo.24905284).
+Zenodo deposit cited in the paper (version 4.2,
+DOI 10.5281/zenodo.25398261; concept DOI 10.5281/zenodo.24905284).
 Exact extraction steps:
 
 1. Download `author-prepared-144-rooms.zip` and

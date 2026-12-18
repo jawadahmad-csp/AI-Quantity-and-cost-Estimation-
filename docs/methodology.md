@@ -41,91 +41,65 @@ masks are derived from the bounding boxes (the mask is the box interior).
 The reported metric is box mAP; the mask head is not evaluated as
 segmentation. This is disclosed, not hidden.
 
-## Stage 2 — Dimension reading (sizes)
+## Stage 2 — Dimension reading (sizes, six-room priced runs only)
 
-EasyOCR reads the dimension text printed on the drawing: wall lengths
-(L×W×H), door size (W×H×T), window size (W×H), floor size and mix ratio,
-chowkat lengths, and whether plaster applies. The sizes come from what
-the drawing says — the drawing is the source of truth.
+EasyOCR 1.7.2 reads labelled dimension lines in the priced six-room
+runs (line-by-line parser, tolerant separators, plausibility ranges,
+first accepted value per key). PP-OCRv6 via RapidOCR 3.10.0 was
+compared separately on CPU and is the candidate next reader with
+EasyOCR as fallback; it produced no priced BOQ. The 100 Revit rooms
+in the 106-room evaluation carry no printed dimensions: scale there
+is the known 229 mm wall thickness divided by the median detected
+wall short side, with fixed standard sizes, and no OCR or spec file.
 
-The OCR parser is tolerant: EasyOCR garbles the separators in the
-dimension strings (`*` becomes `"` and `=` becomes `-`), so the parser
-matches separators as any non-digit run rather than requiring literal
-`*` and `=`. This follows the measured baseline (100% precision, 90%
-per-wall recall on 30 rooms). On the locked test-6 the OCR read all
-needed dimensions in all 6 rooms, with 100% precision on the values read.
+In the six-room dark pipeline a per-room spec.json supplies external
+dimensions, expected floor area and counts, and defaults (height,
+thickness, PCC thickness, plaster, window material, mix); on
+disagreement the spec/detected-geometry value governs and is flagged,
+expected counts only flag mismatches. The white verified-quantities
+run used no spec file: legend standard sizes fixed in code, OCR
+dimension-line scale in Rooms 2/9/10/16, thickness-scale correction
+in Rooms 25/26.
 
 ## Stage 3 — Quantities
 
-The detected counts and the OCR-read sizes are combined into quantities
-using the workbook's own formulas (`code/redo_boq.py`, function
-`compute_boq`):
-
-- **Brickwork:** wall volumes (length × thickness × height) minus door
-  and window deductions, cubic feet → cubic metres.
-- **Chowkat:** single and double door chowkat lengths, running feet → metres.
-- **Joinery:** door area, square feet → square metres.
-- **Aluminium:** window area, square feet → square metres.
-- **PCC:** floor volume, cubic feet → cubic metres (rate by mix ratio).
-- **Plaster:** wall area on both sides minus openings (only where the
-  workbook scope includes it).
-
-One post-processing step matters: the model detects wall **segments**
-(split at doors, windows and columns), but the BOQ needs whole walls (a
-rectangular room has 2 long + 2 short). Collinear adjacent segments are
-merged into whole walls (`_merge_walls`): boxes contained inside another
-wall box are dropped, segments on the same line within a gap tolerance
-are merged, and short false-positive fragments (under 30% of the longest
-wall) are dropped. This is standard line merging on the detections
-themselves — not a correction to the ground truth.
+Five architectural items: brickwork, chowkat, joinery, PCC, plaster.
+Seven quantity-logic rules (per-count scaling, OCR/geometry
+validation, no item at zero detections, plaster with walls, dashed
+beams excluded, stated mix, single deductions). Wall boxes are
+merged before quantities (106-room rule: same orientation, centre
+lines within 30 px, projections overlapping or within 40 px, applied
+identically to all models); detection scores use raw boxes.
 
 ## Stage 4 — Pricing and comparison
 
-Quantities are priced against the Market Rate System (MRS 2024,
-Peshawar) and summed into a grand total. The AI grand total is compared
-with the **corrected manual workbook** grand total for the same room
-(the ground truth — see `docs/dataset.md`). The comparison reports
-per-room error %, MAPE and RMSE across the 5 unique test rooms.
-
-MRS 2024 rates used (Rs):
-
-| Item | Rate | Unit |
-|---|---|---|
-| Brickwork | 16,680.13 | per CUM |
-| Chowkat | 1,442.69 | per m |
-| Joinery | 28,002.66 | per m² |
-| Aluminium | 15,817.18 | per m² |
-| PCC 1:2:4 | 15,436.87 | per CUM |
-| PCC 1:4:8 | 11,471.96 | per CUM |
-| Plaster | 483.05 | per m² |
-
-Room 26 is the same room as Room 25 (two different drawing files of one
-room), so it is reported per-room only and **excluded from every mean**.
+Quantities are priced against MRS 2025 (main) or MRS 2024 where
+stated, Peshawar rates. Reference quantities are author-verified
+(not independent) and share measurement rules with the system, so
+agreement validates counts/geometry/arithmetic, not the rules.
+Room 26 is a second drawing of Room 25 (five distinct rooms in
+test-6); excluding-Room-26 means are reported beside all-6 means.
 
 ## Evaluation protocol
 
-- **Test set (locked):** 6 original drawings (Rooms 2, 9, 10, 16, 25, 26),
-  89 labels. Never used in training or validation, never augmented, never
-  auto-labelled. Every model is evaluated **once** on it.
-- **Validation:** 8 author-prepared drawings (real-valid-8, 184 labels), used for
-  model selection and for tuning — never for fitting.
-- **Tuning rule:** post-processing parameters are tuned on the validation
-  set and on non-test drawings only. They are never tuned directly on the
-  test set.
-- **Honesty rule:** the headline is the best honestly-measured number
-  across all models, never cherry-picked. Where a later run scores lower
-  than an earlier one, the paper reports the later number and explains it.
+- **106 rooms (headline):** 6 QTO + RT001-RT100, inference only,
+  MRS 2025, thickness scale for Revit rooms. Used to compare/select
+  detectors, so a selection set, not a confirmatory test.
+- **Test-6:** white QTO drawings, held out of training/tuning;
+  several models compared on it.
+- **Dark stress test:** dark Rooms drawings scored against
+  white-drawing quantities; cross-set, not like-for-like accuracy.
+- **Validation:** 8 QTO drawings for checkpoint/tuning checks.
+- **CV:** YOLOv8s 5-fold over 44 QTO drawings, mean mAP50 0.7497.
+- **Timing:** Run 1b, dark drawings, GPU detection+EasyOCR+BOQ,
+  1.08 s/room excluding warm-up/loading; not like-for-like with the
+  thesis-reported 45 min manual figure. OCR comparison speeds are CPU.
 
-## What is not claimed
+## Archive / not claimed
 
-- The thesis figures (92.3% detection, 89.3% cost; Faster R-CNN 87.5% /
-  72.4%; Mask R-CNN 89.2% / 75.8%; traditional CV 76.8% / 65.2%) are
-  unmeasured claims with no measurement behind them in the old code.
-  They are not presented as baselines here.
-- The traditional-CV baseline from the thesis is not reproduced: the
-  thesis describes it only in general terms (edge detection, contours,
-  thresholding) with no parameters, no code and no mapping from contours
-  to element classes, so it cannot be reproduced. It is reported as a
-  literature-cited baseline only.
-- The 5-fold cross-validation and the timed manual-vs-system comparison
-  are still pending; they are not claimed here.
+Thesis-era workbook comparisons, Mask R-CNN test-6 rows and
+`code/paper2/` notebooks are archive/future work, not paper results.
+Thesis headline figures (92.3% detection, 89.3% cost, etc.) are
+unmeasured and are not baselines. `code/pipeline/data-flow-audit.md`
+is an internal audit record; removal from the public repository is
+proposed pending owner approval (see approval pack), not done here.

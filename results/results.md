@@ -1,6 +1,6 @@
 # Measured results
 
-All numbers are measured on the **locked test-6** — six original drawings
+All numbers are measured on the **test-6 (held out of training/tuning)** — six original drawings
 (Rooms 2, 9, 10, 16, 25, 26), 89 labels, 4 classes (Column, Door, Wall,
 Window). Every model was evaluated **once** on it. See
 `docs/results.md` for the full discussion and the honest findings.
@@ -58,6 +58,8 @@ Per-class F1 (test-6, confidence 0.25):
 
 ## Cost accuracy — provisional workbook reference (test-6, 5 unique rooms, MRS 2024)
 
+> **Archive banner:** historical provisional comparison only; not a paper result, workbooks not in Zenodo v4.2, do not quote as system accuracy.
+
 Scored against the corrected thesis workbooks (dark/thesis drawings) —
 **provisional** as a measure of the current research. The corrected
 primary evaluation above is the headline.
@@ -94,8 +96,7 @@ gaps, not parameter problems.
 ## Timed comparison — measured (2026-12-07)
 
 Mean system time **1.34 s/room including the first-call warm-up** (steady state **1.08 s/room** excluding warm-up, the figure reported in the paper) (detection + OCR + BOQ),
-vs 45 min manual — **99.95%** reduction. Including amortised
-initialisation, ~6.2 s/room (99.77%).
+GPU timing, models loaded; thesis-reported 45 min manual figure is not like-for-like, no percentage reduction claimed. Including amortised initialisation, ~6.2 s/room.
 
 ## 5-fold cross-validation — complete (2026-12-07)
 

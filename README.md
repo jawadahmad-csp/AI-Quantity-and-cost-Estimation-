@@ -3,22 +3,23 @@
 Automated quantity takeoff and cost estimation from building drawings:
 a drawing goes in, a priced Bill of Quantities (BOQ) comes out.
 
-> **Status (7 December 2026):** the main results are measured. Faster
-> R-CNN and Mask R-CNN are measured on the locked test-6, the 5-fold
-> cross-validation is complete, and the primary cost evaluation has been
-> corrected to **97.03%** (see below — an earlier 47.90% figure was
-> withdrawn: it compared BOQs from one drawing set against quantities
-> from a different drawing set). The test set has since been expanded to
-> **106 rooms** (6 author-prepared rooms + 100 rooms modelled in
-> Autodesk Revit 2026), and on the 106 rooms the ranking reverses:
-> YOLOv8s Run 2 is best on both detection (mAP50 0.794) and BOQ cost
-> (89.54%), Faster R-CNN worst on both (0.512 and 80.20%). See
-> “106-room evaluation” below. No drawing in this study comes from a
-> real construction project. The dataset and weights are published
-> on Zenodo (DOI below). The paper is "End-to-End Automated Bill of Quantities
-> Generation from Architectural Floor Plans Using Object Detection and
-> Optical Character Recognition". This repository holds the code and
-> the measured results.
+> **Status (19 December 2026):** headline results are the **106-room**
+> evaluation (6 QTO rooms + 100 rooms modelled in Autodesk Revit 2026):
+> YOLOv8s Run 2 mAP50 0.794 and BOQ cost accuracy 89.54% at MRS 2025,
+> Faster R-CNN 0.512 and 80.20%. Dimensions for the 100 Revit rooms
+> come from detected wall thickness and fixed standard sizes, not OCR.
+> The white six-room verified-quantities sub-evaluation (Faster R-CNN)
+> is 97.03% at MRS 2024 and 97.05% at MRS 2025 under shared
+> measurement rules and author verification; it is not the end-to-end
+> figure. The dark six-room test (79.04% Run 2, 51.04% Faster R-CNN)
+> is a cross-set stress test against white-drawing quantities. Priced
+> six-room runs used EasyOCR; PP-OCRv6 was compared separately and
+> produced no priced BOQ. No drawing comes from a real construction
+> project. Dataset and weights: Zenodo version 4.2, DOI
+> 10.5281/zenodo.25398261 (concept DOI 10.5281/zenodo.24905284),
+> 18 files, CC BY 4.0. The paper is "End-to-End Automated Bill of
+> Quantities Generation from Architectural Floor Plans Using Object
+> Detection and Optical Character Recognition".
 
 ## What it does
 
@@ -29,24 +30,22 @@ the same thing automatically, in four stages:
 1. **Detection.** A YOLO model (or Faster / Mask R-CNN) finds the
    building elements on the drawing — columns, doors, walls and
    windows — and counts them.
-2. **Dimension reading.** PP-OCRv6 (RapidOCR v3) reads the dimension
-   text printed on the drawing, with EasyOCR as a fallback. The
-   drawing's **project legend is parsed** as the authoritative source
-   for wall height, door and window sizes, slab and wall thickness;
-   dimension lines give the room sizes. See
-   [`code/ocr_rapid.py`](code/ocr_rapid.py) and the OCR comparison in
-   `docs/results.md`.
+2. **Dimension reading.** EasyOCR reads dimension text in the priced
+   six-room runs. PP-OCRv6 (RapidOCR 3.10.0) was compared separately
+   (90% of distinct dimension-line values against 30% for EasyOCR,
+   CPU) and is the candidate next reader with EasyOCR as fallback; it
+   produced no priced BOQ here. The 100 Revit rooms carry no printed
+   dimensions: scale there comes from detected wall thickness.
 3. **Quantities.** The detected counts and the OCR-read sizes are
    combined into quantities (brickwork volume, chowkat length, joinery
    area, PCC volume, plaster area) using the fixed quantity logic
    (fixes F1–F7, [`code/pipeline/boq.py`](code/pipeline/boq.py) and
    [`code/redo_boq_fixed.py`](code/redo_boq_fixed.py)).
 4. **Pricing.** The quantities are priced against the Market Rate
-   System (MRS, Peshawar) and summed into a complete priced BOQ, which
-   is compared against an independently verified manual BOQ for the
-   same room.
+   System (MRS, Peshawar) and summed into a priced draft BOQ of five architectural
+   items, compared against author-verified quantities.
 
-The headline result is reported on a **locked author-prepared test set** — six
+The six-room check uses six
 original drawings (Rooms 2, 9, 10, 16, 25, 26), 89 labels — never used
 in training or validation, never augmented, never auto-labelled. The
 expanded 106-room test set adds 100 rooms modelled in Autodesk Revit
@@ -55,12 +54,12 @@ expanded 106-room test set adds 100 rooms modelled in Autodesk Revit
 
 ## Results so far
 
-### Corrected primary evaluation — Faster R-CNN, white drawings, fixed logic
+### Verified-quantities sub-evaluation — Faster R-CNN, white QTO drawings
 
 The system's BOQ is generated from the **white QTO drawings** (the
 current research data) with the fixed quantity logic (F1–F7) and
-scored against Jawad's independently verified drawing-based quantities
-for the same drawings. Total cost accuracy (MRS 2024):
+scored against the first author's author-verified drawing-based quantities
+for the same drawings. Total cost accuracy 97.03% at MRS 2024 and 97.05% at MRS 2025 (all 6 drawings; Room 26 duplicates Room 25):
 
 | | All 6 rooms | Excl. Room 26 |
 |---|---|---|
@@ -82,7 +81,7 @@ total error −2.76%). Full detail in `docs/results.md` and
 > between two drawing sets, not system accuracy. The corrected
 > evaluation above compares the same (white) drawings on both sides.
 
-### Detection on the locked test-6 (mAP@50, IoU 0.5; P/R/F1 at confidence 0.25)
+### Detection on the test-6 (held out of training/tuning) (mAP@50, IoU 0.5; P/R/F1 at confidence 0.25)
 
 | Model | Training data | mAP@50 | mAP@50–95 | P | R | F1 |
 |---|---|---|---|---|---|---|
@@ -111,7 +110,7 @@ plans; 1,741 annotations — Wall 540, Column 581, Door 253, Window 367;
 verified quantities at MRS 2025, grand total Rs 93,769,331.85).
 Detection scored COCO-style (confidence 0.25); BOQ with the fixed
 quantity logic (F1–F7), thickness scale, no QTO correction, MRS 2025.
-Mask R-CNN is not in this comparison — its weights are still on the
+**Mask R-CNN archive note:** Mask R-CNN rows elsewhere in this repository are archived test-6 measurements (weights not deposited, not in the 106-room comparison or the paper headline); `code/paper2/` notebooks are for a future paper and report no results here. Mask R-CNN is not in this comparison — its weights are still on the
 Colab runtime and could not be downloaded.
 
 Detection on 106 rooms (1,830 labels):
@@ -134,23 +133,23 @@ BOQ cost accuracy on 106 rooms (MRS 2025), as reported in the paper:
 
 
 **The ranking reverses on the large set.** Faster R-CNN is best on 6
-rooms (97.03% on MRS 2024, reproduced exactly here: 97.31% on MRS
-2025) and worst on 100 Revit rooms (79.19%); YOLOv8s is best on the
+white QTO rooms (97.03% on MRS 2024, 97.05% on MRS 2025) and worst on 100 Revit rooms (79.19%); YOLOv8s is best on the
 106-room set by both detection and BOQ. Causes measured: Faster R-CNN
 wall fragmentation (1,052 raw wall boxes → 661 merged vs 540 true),
 door over-count (515 vs 253), window recall 0.264. YOLO models
 under-estimate Revit totals (−8 to −10% signed); Faster R-CNN
-over-estimates (+18.71%). Per-class F1 on 106 rooms: Wall is weakest
+over-estimates (+17.49% mean signed error on 106 rooms). Per-class F1 on 106 rooms: Wall is weakest
 for every model (0.477–0.577); Window is weakest for Faster R-CNN
 (0.290). Full detail in `docs/results.md`; the scorer is
 `code/eval-106/`.
 
-### Cost accuracy — provisional workbook reference (all models)
+### Archive — provisional workbook reference (all models, not a paper result)
 
-These figures were scored against the corrected thesis workbooks, which
-belong to the dark (thesis) drawings — **provisional** as a measure of
-the current research, kept here for the full comparison. The corrected
-primary evaluation above is the headline.
+> **Archive banner:** the table below is a historical provisional
+> comparison against thesis-era workbooks for the dark drawings. It
+> is not a result of the paper, the workbooks are not in Zenodo
+> version 4.2, and no figure below should be quoted as system
+> accuracy.
 
 | Model | MAPE | RMSE (Rs) | Cost accuracy |
 |---|---|---|---|
@@ -198,7 +197,7 @@ code — and are not presented as baselines here.
 ### Timed comparison — measured (2026-12-07)
 
 Mean system time **1.34 s per room including the first-call warm-up** (steady state **1.08 s per room** excluding warm-up, the figure reported in the paper) (detection + OCR +
-BOQ), vs the 45-minute manual figure — a **99.95%** time reduction.
+BOQ), on the laptop GPU (Run 1b, dark drawings, models loaded). The thesis-reported 45 min manual figure has a different scope and is not like-for-like; no percentage reduction is claimed.
 The thesis's 1.8 min/room figure is not reproduced; the system is
 about 80× faster than claimed. Including one-time initialisation
 amortised over the run, ~6.2 s/room (99.77% reduction).
@@ -239,12 +238,12 @@ held out. Per-fold numbers in `docs/results.md`.
 ├── requirements.txt          third-party packages the pipeline imports
 ├── code/                     the pipeline that reproduces the results
 │   ├── redo_train.py         YOLO training (yolov8s / yolov8n / yolo11s)
-│   ├── redo_eval.py          YOLO evaluation, once, on the locked test-6
+│   ├── redo_eval.py          YOLO evaluation, once, on the test-6 (held out of training/tuning)
 │   ├── redo_boq.py           BOQ / cost evaluation (YOLO counts + OCR sizes)
 │   ├── redo_boq_fixed.py    fixed quantity logic (F1–F7) for the white drawings
 │   ├── redo_rcnn_common.py   R-CNN shared helpers (data, model, COCO mAP)
 │   ├── redo_train_rcnn.py    Faster / Mask R-CNN training
-│   ├── redo_eval_rcnn.py     R-CNN evaluation, once, on the locked test-6
+│   ├── redo_eval_rcnn.py     R-CNN evaluation, once, on the test-6 (held out of training/tuning)
 │   ├── redo_boq_rcnn.py      BOQ / cost evaluation (R-CNN counts + OCR sizes)
 │   ├── redo_build_data_1000.py   builds the 1,000 + 30 training set
 │   ├── coco_to_yolo.py       converts the QTO COCO export to YOLO format
@@ -270,15 +269,14 @@ held out. Per-fold numbers in `docs/results.md`.
     └── corrected_evaluation.csv   the corrected primary evaluation (97.03%)
 ```
 
-The dataset images, the trained weights (`.pt`), and the corrected
-workbooks are **not** in this repository — they are too large for a code
-repository and the workbooks contain project data. See
+The dataset images, the trained weights (`.pt`), are **not** in this repository — they are too large for a code
+repository. Thesis-era workbooks are not in Zenodo version 4.2. See
 [`docs/dataset.md`](docs/dataset.md) for how the data is composed and how
 to obtain it. The dataset and weights are published on Zenodo:
 **DOI 10.5281/zenodo.24905284** (concept DOI, always the latest version) —
 https://doi.org/10.5281/zenodo.24905284
 
-Version 4.0 (DOI: 10.5281/zenodo.24981965) is the version cited in the paper: 144 annotated Revit drawings, 1,000 computer-generated drawings and 205 corrected workbooks, in 16 files, including trained weights for the four detectors.
+Version 4.2 (DOI: 10.5281/zenodo.25398261) is the version cited in the paper: 144 annotated Revit drawings, 1,000 computer-generated drawings, Revit models and verified quantities for RT001-RT100 in eight packs, and trained weights for the four detectors in the 106-room comparison (Run 1b weights are not deposited), in 18 files under CC BY 4.0.
 
 ## Reproducing the results
 
@@ -314,7 +312,7 @@ not need to generate them. The generation method is described in
 [`docs/methodology.md`](docs/methodology.md) and in the paper; the
 generator code itself is not included in this repository.
 
-The locked test set is Rooms 2, 9, 10, 16, 25, 26 (6 original images,
+The held-out test set is Rooms 2, 9, 10, 16, 25, 26 (6 original images,
 89 labels). It is present in the assembled dataset only so the evaluation
 can use it — training never sees it.
 
@@ -324,7 +322,7 @@ can use it — training never sees it.
 # Train YOLOv8s (60 epochs, seed 42, imgsz 640, batch 8, AdamW).
 python code/redo_train.py yolov8s 60
 
-# Evaluate ONCE on the locked test-6.
+# Evaluate ONCE on the test-6 (held out of training/tuning).
 python code/redo_eval.py yolov8s best
 
 # BOQ / cost evaluation against the corrected workbooks.
@@ -342,7 +340,7 @@ python code/redo_boq_rcnn.py frcnn 1000 2 9 10 16 25 26
 Mask R-CNN was run on Colab with `code/colab_mrcnn.ipynb` (Mask R-CNN
 only). For the 106-room evaluation, see `code/eval-106/README.md`
 (`score106.py` and `detect106_yolo.py`); the per-room specification for
-the 6 locked test rooms is `code/pipeline/spec.json`.
+the 6 test rooms is `code/pipeline/spec.json`.
 
 The corrected primary evaluation (97.03%) uses the fixed quantity
 logic on the white drawings: `code/redo_boq_fixed.py` (Faster R-CNN
@@ -371,7 +369,7 @@ BOQ prices quantities against the MRS rates (Peshawar) and compares the
 AI grand total with a verified manual BOQ grand total for the same room.
 Room 26 is the same room as Room 25, so it is reported per-room only
 and excluded from every mean. The corrected primary evaluation prices
-at MRS 2024 and scores against Jawad's independently verified
+at MRS 2024 and scores against the first author's author-verified
 drawing-based quantities for the white QTO drawings. Full detail:
 [`docs/methodology.md`](docs/methodology.md).
 
@@ -418,7 +416,7 @@ drawing-based quantities for the white QTO drawings. Full detail:
 
 Final-year project, session 2021–2025, Brains Institute Peshawar. This
 repository is the research redo of that project: the same research
-question, re-measured from scratch with a locked test set and verified
+question, re-measured from scratch with a held-out test set and verified
 ground truth. The 44 drawings modelled in Autodesk Revit were prepared
 by the authors for this study, after the final-year project — they are
 not thesis data.
@@ -434,7 +432,7 @@ dataset and trained weights are published at
 **DOI 10.5281/zenodo.24905284** (concept DOI, always the latest version) —
 https://doi.org/10.5281/zenodo.24905284
 
-Version 4.0 (DOI: 10.5281/zenodo.24981965) is the version cited in the paper: 144 annotated Revit drawings, 1,000 computer-generated drawings and 205 corrected workbooks, in 16 files, including trained weights for the four detectors.
+Version 4.2 (DOI: 10.5281/zenodo.25398261) is the version cited in the paper: 144 annotated Revit drawings, 1,000 computer-generated drawings, Revit models and verified quantities for RT001-RT100 in eight packs, and trained weights for the four detectors in the 106-room comparison (Run 1b weights are not deposited), in 18 files under CC BY 4.0.
 
 ## Licence
 

@@ -9,8 +9,7 @@ Measured on the 6 test-room drawings (Room 2, 9, 10, 16, 25, 26), CPU:
 The drawings print a PROJECT LEGEND with the values the BOQ needs:
   Wall Height 10'-0", Standard Wall 9", Slab Thickness 6",
   D 3'x7', W 4'x4' (Sill 3'), C 12"x12", B 9"x12".
-The legend MUST be parsed (not pixel-measured) — it is the authoritative
-source for wall height, door/window size, slab and wall thickness.
+The legend should be parsed where printed — it is the direct source for wall height, door/window size, slab and wall thickness.
 Dimension lines give the room sizes (floor area).
 
 Usage:
@@ -20,7 +19,7 @@ Usage:
     d["legend"]["door"]             # (3.0, 7.0)
     d["dimensions"]                 # [(20.0, 0.0), ...] in (ft, in)
 
-Requires: pip install rapidocr   (PP-OCRv6, ONNX, CPU-friendly)
+Requires: pip install rapidocr==3.10.0   (PP-OCRv6, ONNX, CPU; comparison/candidate reader only — priced runs used EasyOCR 1.7.2)
 Optional fallback: pip install easyocr torch
 """
 import re
