@@ -36,13 +36,13 @@ Room 26 −3.84%. Full per-item and per-room numbers:
 
 | model | training_data | map50 | map50_95 | precision | recall | f1 | tp | fp | fn |
 |---|---|---|---|---|---|---|---|---|---|
-| YOLOv8s Run 1 (white) | 100 gen + 30 real | 0.870 | 0.652 | 0.872 | 0.775 | 0.810 | 64 | 5 | 25 |
-| YOLOv8s Run 1b (dark) | 200 gen + 30 real | 0.873 | 0.651 | 0.913 | 0.811 | 0.859 | 70 | 4 | 19 |
-| YOLOv8s Run 2 (1,000) | 1,000 gen + 30 real | 0.847 | 0.632 | 0.952 | 0.751 | 0.862 | 72 | 6 | 17 |
-| YOLOv8n (1,000) | 1,000 gen + 30 real | 0.813 | 0.546 | 0.912 | 0.697 | 0.790 | 62 | 6 | 27 |
-| YOLO11s (1,000) | 1,000 gen + 30 real | 0.801 | 0.586 | 0.956 | 0.730 | 0.828 | 65 | 3 | 24 |
-| Faster R-CNN (rat) | 1,000 gen + 30 real | 1.000 | 0.777 | 0.957 | 1.000 | 0.978 | 89 | 4 | 0 |
-| Mask R-CNN (Colab T4) | 1,000 gen + 30 real | 0.999 | 0.795 | 0.926 | 0.989 | 0.957 | 88 | 7 | 1 |
+| YOLOv8s Run 1 (white) | 100 gen + 30 author-prepared | 0.870 | 0.652 | 0.872 | 0.775 | 0.810 | 64 | 5 | 25 |
+| YOLOv8s Run 1b (dark) | 200 gen + 30 author-prepared | 0.873 | 0.651 | 0.913 | 0.811 | 0.859 | 70 | 4 | 19 |
+| YOLOv8s Run 2 (1,000) | 1,000 gen + 30 author-prepared | 0.847 | 0.632 | 0.952 | 0.751 | 0.862 | 72 | 6 | 17 |
+| YOLOv8n (1,000) | 1,000 gen + 30 author-prepared | 0.813 | 0.546 | 0.912 | 0.697 | 0.790 | 62 | 6 | 27 |
+| YOLO11s (1,000) | 1,000 gen + 30 author-prepared | 0.801 | 0.586 | 0.956 | 0.730 | 0.828 | 65 | 3 | 24 |
+| Faster R-CNN (rat) | 1,000 gen + 30 author-prepared | 1.000 | 0.777 | 0.957 | 1.000 | 0.978 | 89 | 4 | 0 |
+| Mask R-CNN (Colab T4) | 1,000 gen + 30 author-prepared | 0.999 | 0.795 | 0.926 | 0.989 | 0.957 | 88 | 7 | 1 |
 
 Per-class F1 (test-6, confidence 0.25):
 
@@ -93,13 +93,13 @@ gaps, not parameter problems.
 
 ## Timed comparison — measured (2026-12-07)
 
-Mean steady-state system time **1.34 s/room** (detection + OCR + BOQ),
+Mean system time **1.34 s/room including the first-call warm-up** (steady state **1.08 s/room** excluding warm-up, the figure reported in the paper) (detection + OCR + BOQ),
 vs 45 min manual — **99.95%** reduction. Including amortised
 initialisation, ~6.2 s/room (99.77%).
 
 ## 5-fold cross-validation — complete (2026-12-07)
 
-YOLOv8s, 60 epochs per fold, 100 generated white + 35 real per fold,
+YOLOv8s, 60 epochs per fold, 100 generated white + 35 author-prepared per fold,
 validated on the held-out fold (final-validation mAP@50). Total training
 9,891 s (~2.75 h).
 

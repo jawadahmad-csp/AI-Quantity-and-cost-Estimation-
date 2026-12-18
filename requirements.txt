@@ -1,4 +1,5 @@
-# Third-party packages the pipeline imports.
+# Third-party packages the code in this repository imports
+# (checked against the imports in code/, including code/eval-106/).
 # Verified against the code: no opencv-python is used anywhere in this
 # repository (detection, OCR and BOQ use torch, ultralytics, EasyOCR and
 # openpyxl only).

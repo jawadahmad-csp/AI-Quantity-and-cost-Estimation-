@@ -107,7 +107,7 @@ room), so it is reported per-room only and **excluded from every mean**.
 - **Test set (locked):** 6 original drawings (Rooms 2, 9, 10, 16, 25, 26),
   89 labels. Never used in training or validation, never augmented, never
   auto-labelled. Every model is evaluated **once** on it.
-- **Validation:** 8 real drawings (real-valid-8, 184 labels), used for
+- **Validation:** 8 author-prepared drawings (real-valid-8, 184 labels), used for
   model selection and for tuning — never for fitting.
 - **Tuning rule:** post-processing parameters are tuned on the validation
   set and on non-test drawings only. They are never tuned directly on the

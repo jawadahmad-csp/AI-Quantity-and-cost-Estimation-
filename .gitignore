@@ -33,3 +33,9 @@ eval/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Generated evaluation / pipeline outputs
+code/pipeline/output/
+*_detection_scores.json
+*_boq.json
+*.log

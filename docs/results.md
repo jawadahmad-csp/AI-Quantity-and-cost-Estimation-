@@ -74,13 +74,15 @@ scope boundary.
 
 | Model | Training data | mAP@50 | mAP@50–95 | Precision | Recall | F1 | TP / FP / FN |
 |---|---|---|---|---|---|---|---|
-| YOLOv8s, Run 1 (white) | 100 gen + 30 real | 0.870 | 0.652 | 0.872 | 0.775 | 0.810 | 64 / 5 / 25 |
-| YOLOv8s, Run 1b (dark) | 200 gen + 30 real | 0.873 | 0.651 | 0.913 | 0.811 | 0.859 | 70 / 4 / 19 |
-| YOLOv8s, Run 2 (1,000) | 1,000 gen + 30 real | 0.847 | 0.632 | 0.952 | 0.751 | 0.862 | 72 / 6 / 17 |
-| YOLOv8n (1,000) | 1,000 gen + 30 real | 0.813 | 0.546 | 0.912 | 0.697 | 0.790 | 62 / 6 / 27 |
-| YOLO11s (1,000) | 1,000 gen + 30 real | 0.801 | 0.586 | 0.956 | 0.730 | 0.828 | 65 / 3 / 24 |
-| Faster R-CNN (rat, ResNet50-FPN) | 1,000 gen + 30 real | **1.000** | 0.777 | 0.957 | 1.000 | 0.978 | 89 / 4 / 0 |
-| Mask R-CNN (Colab T4, ResNet50-FPN) | 1,000 gen + 30 real | 0.999 | 0.795 | 0.926 | 0.989 | 0.957 | 88 / 7 / 1 |
+| YOLOv8s, Run 1 (white) | 100 gen + 30 author-prepared | 0.870 | 0.652 | 0.872 | 0.775 | 0.810 | 64 / 5 / 25 |
+| YOLOv8s, Run 1b (dark) | 200 gen + 30 author-prepared | 0.873 | 0.651 | 0.913 | 0.811 | 0.859 | 70 / 4 / 19 |
+| YOLOv8s, Run 2 (1,000) | 1,000 gen + 30 author-prepared | 0.847 | 0.632 | 0.952 | 0.751 | 0.862 | 72 / 6 / 17 |
+| YOLOv8n (1,000) | 1,000 gen + 30 author-prepared | 0.813 | 0.546 | 0.912 | 0.697 | 0.790 | 62 / 6 / 27 |
+| YOLO11s (1,000) | 1,000 gen + 30 author-prepared | 0.801 | 0.586 | 0.956 | 0.730 | 0.828 | 65 / 3 / 24 |
+| Faster R-CNN (rat, ResNet50-FPN) | 1,000 gen + 30 author-prepared | **1.000** | 0.777 | 0.957 | 1.000 | 0.978 | 89 / 4 / 0 |
+| Mask R-CNN (Colab T4, ResNet50-FPN) | 1,000 gen + 30 author-prepared | 0.999 | 0.795 | 0.926 | 0.989 | 0.957 | 88 / 7 / 1 |
+
+Protocol note: the YOLO test-6 mAP@50 values in this table are Ultralytics-validator figures (e.g. YOLOv8s Run 2, 0.847). The paper also reports COCO-style re-scoring of the stored predictions at confidence 0.25 (Run 2, 0.768 on the QTO 6; 0.794 on the 106 rooms). The two scorers are not directly comparable.
 
 Precision, recall and F1 are at confidence 0.25, IoU 0.5, by greedy
 matching (R-CNN rows: COCO mAP; P/R/F1 by the same greedy method).
@@ -139,6 +141,75 @@ Per-room errors (AI grand total vs corrected manual grand total):
 | 16 | 669,995.85 | −1.39% | +5.54% | +22.99% | −1.39% | +27.94% | +86.23% |
 | 25 | 800,304.24 | −3.15% | −17.58% | +4.89% | +2.00% | +16.20% | +17.70% |
 | 26 (dup, not in mean) | 891,696.38 | −9.40% | +20.78% | +11.50% | +14.82% | +48.89% | +54.36% |
+
+## 106-room evaluation — expanded test set (7 December 2026)
+
+Four models with weights available (YOLOv8s Run 2, YOLOv8n, YOLO11s,
+Faster R-CNN) ran inference only, no retraining, on 106 rooms: the 6
+QTO rooms plus 100 rooms modelled in Autodesk Revit 2026 (RT001–RT100;
+41 single rectangular, 31 L-shaped, 28 complex multi-room plans; 100
+distinct plans; 1,741 annotations — Wall 540, Column 581, Door 253,
+Window 367; verified quantities at MRS 2025, grand total
+Rs 93,769,331.85). Detection scored COCO-style (confidence 0.25); BOQ
+with the fixed quantity logic (F1–F7), thickness scale, no QTO
+correction, MRS 2025. Mask R-CNN is not in this comparison — its
+weights are still on the Colab runtime and could not be downloaded.
+Scorer: `code/eval-106/`.
+
+Detection on 106 rooms (1,830 labels):
+
+| Model | mAP@50 | mAP@50–95 | P | R | F1 |
+|---|---|---|---|---|---|
+| YOLOv8s, Run 2 | **0.794** | **0.498** | **0.641** | **0.861** | **0.735** |
+| YOLO11s | 0.744 | 0.467 | 0.631 | 0.831 | 0.717 |
+| YOLOv8n | 0.717 | 0.437 | 0.602 | 0.814 | 0.692 |
+| Faster R-CNN | 0.512 | 0.310 | 0.452 | 0.640 | 0.530 |
+
+On the Revit 100 alone: YOLOv8s 0.798, YOLO11s 0.748, YOLOv8n 0.723,
+Faster R-CNN 0.483. On the QTO 6: Faster R-CNN 1.000, YOLOv8s 0.768.
+
+Per-class F1 on 106 rooms:
+
+| Model | Column | Door | Wall | Window | Overall F1 |
+|---|---|---|---|---|---|
+| YOLOv8s, Run 2 | 0.856 | 0.947 | 0.518 | 0.837 | 0.735 |
+| YOLO11s | 0.853 | 0.894 | 0.518 | 0.786 | 0.717 |
+| YOLOv8n | 0.849 | 0.874 | 0.477 | 0.765 | 0.692 |
+| Faster R-CNN | 0.649 | 0.470 | 0.577 | 0.290 | 0.530 |
+
+Wall is the weakest class for every model (F1 0.477–0.577). Faster
+R-CNN reports 1,052 raw wall boxes, merging to 661 against 540 true
+walls; it detects 515 doors against 253 true, and its window recall is
+0.264 (97 of 367 on the Revit 100).
+
+BOQ cost accuracy on 106 rooms (MRS 2025):
+
+| Model | Mean abs. total error | Mean signed error | RMSE (Rs) | Cost accuracy | Revit 100 | QTO 6 |
+|---|---|---|---|---|---|---|
+| YOLOv8s, Run 2 | 10.46% | −8.12% | 111,835.95 | **89.54%** | **89.32%** | 93.28% |
+| YOLO11s | 11.59% | −10.09% | 119,893.06 | 88.41% | 87.97% | 95.80% |
+| YOLOv8n | 12.34% | −9.50% | 131,025.04 | 87.66% | 87.28% | 94.00% |
+| Faster R-CNN | 19.80% | +17.49% | 201,594.20 | 80.20% | 79.19% | **97.05%** |
+
+Aggregate total errors over all 106 rooms: YOLOv8s −8.03%, YOLO11s
+−9.17%, YOLOv8n −8.06%, Faster R-CNN +15.28%. Per-item MAPE on the
+Revit 100 (brick / chowkat / joinery / PCC / plaster): YOLOv8s 13.26 /
+16.97 / 16.28 / 20.55 / 13.27; YOLO11s 11.03 / 21.85 / 21.04 / 18.33 /
+11.06; YOLOv8n 11.90 / 23.26 / 22.42 / 20.65 / 11.90; Faster R-CNN
+20.01 / 55.25 / 59.99 / 29.40 / 20.05. Rooms within 10% total error
+(Revit 100): YOLOv8s 60, YOLO11s 48, YOLOv8n 53, Faster R-CNN 34;
+rooms above 50% error: 0, 0, 1, 7. All models are worst on single
+rooms (YOLOv8s 12.70%, Faster R-CNN 28.56% mean absolute error).
+Sensitivity: applying the QTO thickness correction to the Revit rooms
+helps the YOLO models (YOLOv8s 89.32% → 91.16%) and hurts Faster R-CNN
+(79.19% → 74.54%) — bias cancellation, not calibration; the ranking
+is the same under both variants.
+
+**The ranking reverses.** Faster R-CNN is best on 6 rooms (97.03% on
+MRS 2024, reproduced exactly) and worst on 106 rooms; YOLOv8s is best
+on the 106-room set by both detection and BOQ. The 6-room figures
+remain valid measurements on those rooms, but they do not support a
+claim about which model is best in general.
 
 ## OCR dimension reading — comparison (measured, 6 test rooms)
 
@@ -209,7 +280,7 @@ Test-6 was never touched for tuning).
 ## Timed comparison — MEASURED (2026-12-07)
 
 Run 1b YOLOv8s-dark checkpoint, 6 locked test-6 rooms
-(`code/redo_time.py`): **mean steady-state system time 1.34 s per room**
+(`code/redo_time.py`): **mean system time 1.34 s per room including the first-call warm-up** (steady state **1.08 s per room** excluding warm-up, the figure reported in the paper)
 (0.022 min/room) — detection 0.05–1.3 s, OCR 0.94–1.31 s, BOQ compute
 <0.01 s. Per-room totals: Room 2: 2.61 s (includes first-call warmup),
 Room 9: 1.01 s, Room 10: 1.10 s, Room 16: 1.08 s, Room 25: 1.03 s,
@@ -223,10 +294,10 @@ never used (45 → 1.8 min would be 96%; the measured 45 → 0.022 min is
 
 ## 5-fold cross-validation — COMPLETE (2026-12-07)
 
-Five folds over the 44 real images (9, 9, 9, 9, 8). Each fold trains
+Five folds over the 44 author-prepared images (9, 9, 9, 9, 8). Each fold trains
 YOLOv8s 60 epochs (seed 42, imgsz 640, batch 8) on 100
 computer-generated white images (stratified, same 100 for all folds) +
-the other 35 real images, and validates on the held-out fold
+the other 35 author-prepared images, and validates on the held-out fold
 (final-validation mAP@50). Total training 9,891 s (~2.75 h). The run
 survived a link drop and a battery low of 14%.
 
@@ -241,15 +312,15 @@ survived a link drop and a battery low of 14%.
 | Range | 0.6508–0.8481 | | | | |
 
 **Honest reading:** the CV mean (0.7497) is well below the test-6
-mAP50 (Run 1b 0.873, Run 2 0.847). Each fold validates on held-out real
-rooms the model never saw in training (8–9 real images per fold),
-while the test-6 models were trained on 30 real images + 1,000
-generated. The CV measures generalisation to unseen real drawings; the
+mAP50 (Run 1b 0.873, Run 2 0.847). Each fold validates on held-out author-prepared
+rooms the model never saw in training (8–9 author-prepared images per fold),
+while the test-6 models were trained on 30 author-prepared images + 1,000
+generated. The CV measures generalisation to unseen author-prepared drawings; the
 test-6 numbers measure the best-trained models on the locked test set.
 The CV does **not** confirm the test-6 numbers — it tempers them. The
 wide fold range (0.6508–0.8481) shows the result depends strongly on
-which real rooms are held out (small real dataset). Note: the CV
-protocol (100 generated + 35 real per fold) is not the same training
+which author-prepared rooms are held out (small author-prepared dataset). Note: the CV
+protocol (100 generated + 35 author-prepared per fold) is not the same training
 set as Run 1b (230 train images, dark-inclusive) or Run 2 (1,000+30) —
 compare with care.
 
@@ -328,7 +399,7 @@ head-to-head (different test sets), and the paper says so.
 3. **Run 1 / Run 1b trained on degraded data.** The v1/v2 renderer did
    not draw vertical walls (a bug, now fixed), so their training images
    had invisible vertical walls. Their test-6 numbers still stand
-   (measured on real drawings), but Run 2 must not be compared to Run 1
+   (measured on author-prepared drawings), but Run 2 must not be compared to Run 1
    as if the training data were equal.
 4. **The test set is small.** 6 images, 89 labels. A 0.026 mAP gap
    (Run 2 vs Run 1b) is within noise on this set. The numbers are real

@@ -1,15 +1,18 @@
 # Dataset
 
-The data has two parts: 44 real drawings and 1,000 computer-generated
-drawings. The composition is stated transparently — the generated drawings
-are **not** hidden, and the headline results are always reported on the
-real test set.
+The data has three parts: 44 drawings modelled in Autodesk Revit by the
+authors, 100 further rooms modelled in Autodesk Revit 2026 for the
+expanded test set, and 1,000 computer-generated drawings. The composition
+is stated transparently — the generated drawings are **not** hidden, and
+no drawing in this study comes from a real construction project. The
+headline results are always reported on the author-prepared test sets.
 
-## Real drawings — 44 images
+## Author-prepared drawings modelled in Revit — 44 images
 
 Source: the QTO_Project dataset (Roboflow), 44 floor-plan drawings of
-rooms and floors, each annotated by hand. 1,200 annotations in COCO
-format across 5 classes:
+rooms and floors, modelled in Autodesk Revit by the authors and each
+annotated by hand. These are genuine Revit models, not drawings from real
+construction projects. 1,200 annotations in COCO format across 5 classes:
 
 | Class | Annotations |
 |---|---|
@@ -32,7 +35,21 @@ Splits (locked):
 | Test (locked) | 6 | 89 | Rooms 2, 9, 10, 16, 25, 26 |
 
 The test set is 6 original images, never augmented, never auto-labelled.
-It is the only set the headline numbers are measured on.
+It is the set the headline numbers are measured on. The expanded test
+set is 106 rooms: these 6 plus the 100 Revit test rooms below (1,830
+labels in total).
+
+## Revit test rooms — 100 rooms (RT001–RT100)
+
+100 rooms modelled in Autodesk Revit 2026 for this study, built with a
+Revit add-in from a room specification and exported as drawings. 100
+distinct plans: 41 single rectangular rooms, 31 L-shaped rooms, 28
+complex multi-room plans. 1,741 COCO annotations (Wall 540, Column 581,
+Door 253, Window 367). Verified quantities at MRS 2025, grand total
+Rs 93,769,331.85 (verified in eight independent passes). No model was
+trained or tuned on these rooms; they are test data only. The rooms are
+regular and clean compared with drawings from real construction projects,
+and no evaluation in this study uses drawings from a real project.
 
 **Annotation colours** (Roboflow, used whenever the drawings are
 annotated for display): Wall blue `#00B7EB`, Column orange `#FF8000`,
@@ -46,7 +63,7 @@ The 1,000 drawings are computer-generated floor plans. Each plan is
 laid out programmatically — walls, columns, doors and windows — so the
 YOLO label file is exact by construction: no manual labelling, no
 auto-labelling correction. The generation method is described in
-[`docs/methodology.md`](docs/methodology.md) and in the paper; the
+[`docs/methodology.md`](methodology.md) and in the paper; the
 generator code itself is not included in this repository.
 
 Nine plan types, 1,000 drawings, 32,985 labels:
@@ -77,7 +94,7 @@ generated) in the paper — never "synthetic" — and their composition is
 disclosed.
 
 **Style matching.** The generated drawings were cross-checked against the
-44 real drawings (`code/crosscheck_100.py`) before the scale-up: column
+44 author-prepared drawings (`code/crosscheck_100.py`) before the scale-up: column
 fill (hollow, not solid), wall line thickness (thin lines, normalised by
 image width), door and window box sizes, and grayscale (0% colour).
 The verdict was MATCH. A vertical-wall renderer bug found during this
@@ -90,7 +107,7 @@ whose vertical walls were invisible, which is recorded in
 
 | Split | Images | Labels |
 |---|---|---|
-| Train | 2,030 (1,000 white + 1,000 dark + 30 real-train) | 66,754 |
+| Train | 2,030 (1,000 white + 1,000 dark + 30 author-prepared) | 66,754 |
 | Valid | 8 (real-valid-8) | 184 |
 | Test (locked) | 6 (Rooms 2, 9, 10, 16, 25, 26) | 89 |
 
@@ -143,11 +160,11 @@ difference, not system accuracy.
 
 ## What is not in this repository
 
-- **The 44 real drawings and the 1,000 generated images.** They are
+- **The 44 Revit-modelled drawings, the 100 Revit test rooms and the 1,000 generated images.** They are
   supplied as files in the dataset deposit (see Availability below), not
   in this code repository. The generation method is described in
-  `docs/methodology.md` and in the paper; the generator code itself is
-  not included in this repository.
+  [`docs/methodology.md`](methodology.md) and in the paper; the
+  generator code itself is not included in this repository.
 - **The trained weights** (`.pt` files, 6–22 MB each). They are supplied
   in the dataset deposit (see Availability below). The pretrained base
   weights are also listed in the README for anyone who wants to train
@@ -158,16 +175,14 @@ difference, not system accuracy.
 
 ## Availability
 
-The dataset (44 real drawings, 1,000 computer-generated drawings,
-corrected workbooks) and the trained weights are provided as files in a
-public deposit on Zenodo:
+The dataset and the trained weights are provided as files in a public
+deposit on Zenodo:
 
 - **DOI: 10.5281/zenodo.24905284** (concept DOI, always the latest version)
 - **https://doi.org/10.5281/zenodo.24905284**
 
-The deposit (Version 2.0, DOI: 10.5281/zenodo.24916857, published 7 December 2026, CC-BY-4.0) holds 8 files
-(~246 MB): the real drawings, the generated drawings, the corrected
-workbooks, deposit documents, and the trained weights for YOLOv8s
-(Run 2), YOLOv8n, YOLO11s and Faster R-CNN. The Mask R-CNN weights are
-not in the deposit (still on the Colab runtime) — available on request,
-to be added in a future deposit version.
+Version 4.0 (DOI: 10.5281/zenodo.24981965), the version cited in the
+paper, holds 16 files: 144 annotated Revit drawings (the 44 QTO
+drawings and the 100 Revit test rooms), 1,000 computer-generated
+drawings, 205 corrected workbooks, and trained weights for the four
+detectors.
