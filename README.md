@@ -305,10 +305,9 @@ Download the pretrained weights and place them under
 
 The dataset is provided as files in the Zenodo deposit (DOI
 10.5281/zenodo.24905284 — see [`docs/dataset.md`](docs/dataset.md)
-for the composition and the download link). The 144 Revit-modelled drawings (44 QTO drawings plus the 100
-Revit test rooms), the 1,000 computer-generated drawings and the 205
-corrected workbooks are supplied as data — you do
-not need to generate them. The generation method is described in
+for the composition and the download link). The 144 drawings author-modelled in Autodesk Revit and the 1,000
+computer-generated drawings are supplied as data — you do not need to
+generate them. The generation method is described in
 [`docs/methodology.md`](docs/methodology.md) and in the paper; the
 generator code itself is not included in this repository.
 
@@ -325,7 +324,7 @@ python code/redo_train.py yolov8s 60
 # Evaluate ONCE on the test-6 (held out of training/tuning).
 python code/redo_eval.py yolov8s best
 
-# BOQ / cost evaluation against the corrected workbooks.
+# BOQ / cost evaluation (archival script; not a paper result).
 python code/redo_boq.py runs/yolov8s/training/weights/best.pt 2 9 10 16 25 26
 ```
 
